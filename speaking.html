@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Speaking · Back Benchers Speaking Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="icon" href="https://raw.githubusercontent.com/wattoat/bbeduLogo/refs/heads/main/logo-favicon.png">
+<style>
+/* =====================================================================
+   BACK BENCHERS · IELTS COMPUTER-DELIVERED SIMULATOR · SHARED STYLES
+   (injected into listening / reading / writing / speaking by build.py)
+   ===================================================================== */
+:root{
+  --navy:#0a192f; --navy2:#13294b; --gold:#d4af37; --gold-dk:#b8901f; --gold-soft:#fbf1d3;
+  --ink:#111; --muted:#5b6473; --line:#c9ccd1; --soft:#f3f4f2; --phead:#eceee6; --phead-line:#d6d9cf;
+  --focus:#1d4ed8; --ok:#15803d; --bad:#c8283c; --hl:#fde68a; --paper:#fff; --chrome:#fff;
+  --fs:15px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Arial,Helvetica,sans-serif;font-size:var(--fs);color:var(--ink);background:var(--paper);overflow:hidden;-webkit-font-smoothing:antialiased}
+body.ts-l{--fs:17px} body.ts-xl{--fs:20px}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none!important}
+.brandfont{font-family:'Cinzel',serif}
+.ui{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+
+/* ---------------- screens ---------------- */
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--paper)}
+
+/* ---------------- pre-test (branded) ---------------- */
+.pre{background:#f3f5f8;overflow:auto;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#1e293b}
+.pre-top{display:flex;align-items:center;justify-content:space-between;padding:12px 28px;background:var(--navy);border-bottom:3px solid var(--gold)}
+.pre-brand{display:flex;align-items:center;gap:14px}
+.pre-brand img{height:44px;width:92px;object-fit:contain;background:#fff;padding:3px;border-radius:3px}
+.pre-brand .t{font-family:'Cinzel',serif;font-weight:700;font-size:18px;color:#fff;letter-spacing:.4px}
+.pre-brand .t span{color:var(--gold)}
+.pre-brand .s{font-size:11px;color:#a8b3c4;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.ai-pill{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#a8b3c4}
+.ai-dot{display:none}
+.pre-hero .ai-pill{color:var(--gold-dk)}
+.pre-wrap{max-width:1040px;margin:0 auto;padding:36px 22px 50px;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:start}
+.pre-hero h1{font-family:'Cinzel',serif;color:var(--navy);font-size:30px;line-height:1.2;margin:10px 0 12px}
+.pre-hero h1 span{color:var(--navy)}
+.pre-hero p{color:#475569;line-height:1.65;font-size:14.5px}
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:22px 0;background:#fff;border:1px solid #dde3ea;border-radius:6px}
+.glance div{padding:14px 8px;text-align:center;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.5px;font-weight:600;border-left:1px solid #e8ecf1}
+.glance div:first-child{border-left:none}
+.glance b{display:block;color:var(--navy);font-size:19px;text-transform:none;letter-spacing:0;margin-bottom:2px}
+.feat{list-style:none;display:grid;gap:10px;margin-top:6px}
+.feat li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#334155;line-height:1.55}
+.feat li i{color:var(--navy);font-size:16px;margin-top:2px}
+.card{background:#fff;color:#0f172a;border-radius:6px;padding:26px;border:1px solid #dde3ea;border-top:3px solid var(--navy);box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.card h2{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:18px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.card .sub{font-size:13px;color:#64748b;margin-bottom:18px;line-height:1.5}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:5px}
+.fld input,.fld select{width:100%;padding:10px 12px;border:1px solid #c5ced9;border-radius:4px;font-size:14.5px;font-family:inherit;outline:none;transition:border .15s,box-shadow .15s}
+.fld input:focus,.fld select:focus{border-color:var(--navy);box-shadow:0 0 0 2px rgba(10,25,47,.12)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:4px;padding:12px 20px;font-weight:700;font-size:14.5px;font-family:'Plus Jakarta Sans',Arial,sans-serif;transition:transform .12s,box-shadow .15s,background .15s}
+.btn-gold{background:var(--navy);color:#fff}
+.btn-gold:hover{background:var(--navy2)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy2)}
+.btn-ghost{background:#fff;color:var(--navy);border:1px solid #c5ced9}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.w100{width:100%}
+.err{color:var(--bad);font-size:12.5px;margin-top:6px;min-height:16px}
+.note-s{font-size:11.5px;color:#64748b;margin-top:10px;line-height:1.5}
+.warnbox{background:#fff7e6;border:1px solid #f5d38a;color:#7c4a03;border-radius:8px;padding:10px 12px;font-size:12.5px;margin-bottom:12px;line-height:1.45}
+
+/* ---------------- instructions (exam style, plain) ---------------- */
+.instr{flex:1;overflow:auto;padding:34px 20px;background:#fff;color:#111}
+.instr-box{max-width:760px;margin:0 auto}
+.instr h1{font-size:24px;margin-bottom:6px}
+.instr .meta{color:#444;margin-bottom:18px}
+.instr h3{font-size:15px;text-transform:uppercase;margin:18px 0 8px;letter-spacing:.3px}
+.instr ul{padding-left:22px;line-height:1.65}
+.instr .startbar{margin-top:26px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.instr .btn-start{background:#111;color:#fff;border:none;padding:12px 26px;font-size:15px;font-weight:700;border-radius:3px}
+.instr .btn-start:hover{background:#333}
+
+/* ---------------- test chrome (Inspera-like) ---------------- */
+.tb{height:56px;flex:0 0 56px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #e2e2e2;background:var(--chrome);position:relative;z-index:20}
+.tb-l{display:flex;align-items:center;gap:14px;min-width:0}
+.tb-logo{height:38px;width:80px;object-fit:contain}
+.tb-id{line-height:1.2;min-width:0}
+.tb-id b{font-size:13px;display:block}
+.tb-id span{font-size:12px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:220px}
+.tb-c{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px}
+.timer{font-weight:700;font-size:15px;padding:6px 12px;border-radius:4px;cursor:pointer;user-select:none;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.timer:hover{background:#f2f2f2}
+.timer.warn{color:var(--bad)}
+.timer.hid .tt{visibility:hidden}
+.tb-r{display:flex;align-items:center;gap:4px}
+.ib{width:38px;height:38px;border:none;background:transparent;border-radius:6px;display:grid;place-items:center;font-size:21px;color:#222;position:relative}
+.ib:hover{background:#f0f0f0}
+.ib .badge{position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--bad);display:none}
+.ib.has .badge{display:block}
+.vol{display:flex;align-items:center;gap:6px;margin-right:6px}
+.vol input{width:90px;accent-color:#111}
+
+.main{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.phead{margin:12px 14px 0;background:var(--phead);border:1px solid var(--phead-line);border-radius:3px;padding:10px 14px;flex:0 0 auto}
+.phead b{display:block;margin-bottom:3px}
+.scroll{flex:1;overflow:auto;padding:16px 18px 130px}
+.split{flex:1;min-height:0;display:flex;padding:0 0 0 0}
+.pane{overflow:auto;padding:16px 20px 130px;min-width:0}
+.pane-l{flex:0 0 50%}
+.pane-r{flex:1}
+.divider{flex:0 0 12px;background:#bdbdbd;position:relative;cursor:col-resize;margin:14px 0 70px;border-radius:2px}
+.divider::after{content:'\2194';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border:1px solid #888;width:22px;height:22px;display:grid;place-items:center;font-size:12px;border-radius:2px}
+
+.part{display:none}
+.part.on{display:block}
+.part.split.on{display:flex}
+.qblock{margin-bottom:22px}
+.qblock h4{font-size:calc(var(--fs) + 0px);margin-bottom:6px}
+.qblock .inst{margin-bottom:10px;line-height:1.5}
+.qtitle{font-weight:700;font-size:calc(var(--fs) + 2px);margin:12px 0 10px}
+.lh{line-height:2.3}
+.qin{display:inline-block;width:130px;height:26px;border:1.5px solid #6b7280;border-radius:3px;font:inherit;font-size:var(--fs);padding:0 6px;text-align:center;vertical-align:middle;background:#fff;color:#111;outline:none}
+.qin::placeholder{color:#111;font-weight:700;opacity:1}
+.qin:focus{border-color:var(--focus);box-shadow:0 0 0 2px rgba(29,78,216,.25)}
+.qin:focus::placeholder{color:transparent}
+.qin.cur{border-color:var(--focus);border-width:2px}
+select.qsel{height:28px;border:1.5px solid #6b7280;border-radius:3px;font:inherit;font-size:var(--fs);padding:0 6px;background:#fff;min-width:120px;max-width:100%}
+.mcq{margin:8px 0 18px;padding:8px 10px;border-radius:4px;border:2px solid transparent}
+.mcq.cur{border-color:#93c5fd;background:#f8fbff}
+.mcq .stem{margin-bottom:8px;line-height:1.5}
+.mcq .stem b{margin-right:6px}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:6px 8px;border-radius:3px;cursor:pointer;line-height:1.45}
+.opt:hover{background:#f2f4f7}
+.opt input{margin-top:3px;width:16px;height:16px;accent-color:#111;flex:0 0 auto}
+.opt.sel{background:#e8eefc}
+.tbl{border-collapse:collapse;margin:8px 0 14px;width:100%;max-width:760px}
+.tbl td,.tbl th{border:1px solid #9aa0a6;padding:8px 10px;vertical-align:top;line-height:1.9;text-align:left}
+.tbl th{background:#f3f4f6}
+.boxlist{border:1px solid #9aa0a6;padding:10px 14px;margin:8px 0 14px;display:inline-block;min-width:280px;line-height:1.7}
+.boxlist b{display:inline-block;width:26px}
+.flagbtn{border:1px solid #bbb;background:#fff;border-radius:3px;font-size:12px;padding:2px 8px;margin-left:8px;vertical-align:middle;color:#333}
+.flagbtn.on{background:#111;color:#fff;border-color:#111}
+
+/* passages */
+.passage h2{font-size:calc(var(--fs) + 5px);margin-bottom:4px}
+.passage .ps{color:#444;font-style:italic;margin-bottom:12px}
+.passage p{line-height:1.7;margin-bottom:12px}
+.passage p .pl{font-weight:700;margin-right:6px}
+mark.hl{background:var(--hl);color:inherit;padding:0}
+mark.hl.noted{border-bottom:2px dotted #b45309;cursor:help}
+
+/* bottom nav */
+.bnav{height:58px;flex:0 0 58px;border-top:1px solid #ddd;display:flex;align-items:stretch;background:var(--chrome);position:relative;z-index:15}
+.bparts{flex:1;display:flex;align-items:stretch;overflow-x:auto}
+.bpart{display:flex;align-items:center;gap:10px;padding:0 16px;border:none;background:transparent;font-size:14px;color:#222;white-space:nowrap;border-right:1px solid #eee;flex:1 1 0;justify-content:center}
+.bpart .lbl{font-weight:700}
+.bpart .cnt{color:#666;font-size:13px}
+.bpart.on{flex:3 1 0;background:#fff;justify-content:flex-start}
+.bpart:not(.on):hover{background:#f6f6f6}
+.qnums{display:flex;gap:3px;flex-wrap:nowrap}
+.qn{min-width:24px;height:26px;padding:0 3px;border:1px solid transparent;background:transparent;font-size:13.5px;color:#222;position:relative;border-radius:2px}
+.qn:hover{border-color:#999}
+.qn.ans{border-bottom:3px solid #111}
+.qn.cur{border:2px solid #2563eb;font-weight:700}
+.qn.flag::after{content:'';position:absolute;top:-4px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--gold-dk)}
+.bsubmit{width:60px;border:none;background:#e9e9e9;font-size:20px;color:#333}
+.bsubmit:hover{background:#d9d9d9}
+.arrows{position:absolute;right:18px;bottom:72px;display:flex;gap:4px;z-index:12}
+.arrows button{width:46px;height:42px;border:none;background:#111;color:#fff;font-size:22px;border-radius:2px;display:grid;place-items:center}
+.arrows button:disabled{background:#e5e5e5;color:#fff;cursor:default}
+.flagfab{position:absolute;right:120px;bottom:76px;z-index:12;border:1px solid #bbb;background:#fff;border-radius:3px;padding:8px 12px;font-size:13px;display:flex;align-items:center;gap:6px}
+.flagfab.on{background:#111;color:#fff;border-color:#111}
+
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal{background:#fff;color:#111;max-width:520px;width:100%;border-radius:6px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.modal h3{font-size:18px;margin-bottom:10px}
+.modal p{line-height:1.55;margin-bottom:10px}
+.modal .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.mbtn{border:1.5px solid #111;background:#fff;color:#111;padding:9px 18px;font-weight:700;border-radius:3px}
+.mbtn.pri{background:#111;color:#fff}
+.optpage{position:fixed;inset:0;background:#fff;z-index:90;overflow:auto}
+.optpage .x{position:absolute;right:18px;top:12px;font-size:26px;border:none;background:none}
+.optpage h2{text-align:center;font-weight:400;font-size:21px;margin:16px 0 20px}
+.optlist{max-width:440px;margin:0 auto;border:1px solid #ddd;border-radius:4px;overflow:hidden}
+.optlist button{width:100%;display:flex;align-items:center;gap:14px;padding:15px 18px;border:none;border-bottom:1px solid #eee;background:#fff;font-size:14.5px;text-align:left;color:#111}
+.optlist button:hover{background:#f7f7f7}
+.optlist button .chev{margin-left:auto}
+.optlist button.red{background:#c8283c;color:#fff}
+.optlist button.red:hover{background:#b01f32}
+.optlist button.chk::after{content:'\2713';margin-left:auto;font-weight:700}
+
+.notif{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:4px;z-index:80;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;gap:10px;align-items:center;max-width:92vw}
+.ctx{position:fixed;background:#fff;border:1px solid #bbb;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:120;min-width:150px;border-radius:3px;overflow:hidden}
+.ctx button{display:block;width:100%;text-align:left;padding:9px 14px;border:none;background:#fff;font-size:14px}
+.ctx button:hover{background:#f1f1f1}
+.notepop{position:fixed;z-index:121;background:#fffbe6;border:1px solid #e0c56e;border-radius:4px;padding:10px;width:260px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.notepop textarea{width:100%;height:80px;border:1px solid #d6c27a;padding:6px;font:inherit;font-size:14px;resize:vertical}
+.notepop .acts{display:flex;justify-content:flex-end;gap:6px;margin-top:6px}
+
+/* submission page */
+.subpage{flex:1;overflow:auto;padding:26px 20px 80px}
+.subbox{max-width:860px;margin:0 auto}
+.subbox h2{font-size:22px;margin-bottom:6px}
+.subgrid{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 20px}
+.subgrid button{width:40px;height:36px;border:1.5px solid #999;background:#fff;font-weight:700;border-radius:3px}
+.subgrid button.ans{background:#111;color:#fff;border-color:#111}
+.subgrid button.flag{box-shadow:inset 0 -4px 0 var(--gold)}
+.legend{display:flex;gap:18px;font-size:13px;color:#444;margin:8px 0 16px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:16px;height:14px;border:1.5px solid #999;border-radius:2px}
+
+/* done / result */
+.done{display:block;background:#f3f5f8;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#1e293b;padding:24px 16px 8px}
+.done-card{max-width:640px;margin:0 auto 16px;background:#fff;color:#0f172a;border-radius:6px;padding:32px;text-align:center;border:1px solid #dde3ea;border-top:3px solid var(--navy);box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.done-card h2{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-weight:800;color:var(--navy);font-size:22px;line-height:1.3;margin:10px 0 6px;overflow-wrap:anywhere}
+.done-card p{color:#475569;line-height:1.6;font-size:14px}
+.bandring{width:150px;height:150px;margin:20px auto 8px;position:relative}
+.bandring svg{transform:rotate(-90deg)}
+.bandring .v{position:absolute;inset:0;display:grid;place-items:center;font-family:'Cinzel',serif;font-size:42px;font-weight:800;color:var(--navy)}
+.bandring .v small{display:block;font-family:'Plus Jakarta Sans';font-size:11px;color:#64748b;letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-top:-6px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:16px 0}
+.kv div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:4px;padding:12px 6px;font-size:11px;color:#64748b;text-transform:uppercase;font-weight:700;letter-spacing:.5px}
+.kv b{display:block;font-size:20px;color:#0f172a;letter-spacing:0;text-transform:none}
+.aifb{text-align:left;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid var(--gold);border-radius:10px;padding:16px;margin-top:16px;font-size:13.5px;line-height:1.6;color:#1e293b;white-space:pre-wrap}
+.spin{width:40px;height:40px;border:4px solid #e2e8f0;border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;margin:18px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* result report (answer key, model answers, PDF) */
+.done-card.rep{max-width:860px}
+.repacts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.repnote{font-size:12.5px;color:#64748b;margin-top:8px}
+.repnote a{color:var(--navy);font-weight:700}
+.repsec{text-align:left;margin-top:26px}
+.repsec>h3{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:15px;font-weight:800;color:var(--navy);border-left:4px solid var(--gold);padding-left:9px;margin-bottom:10px}
+.repsec .sub{font-size:12.5px;color:#64748b;margin:-4px 0 10px 13px}
+.reptbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.reptbl.fixed{table-layout:fixed}
+.reptbl th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:700;font-size:12.5px}
+.reptbl td{padding:7px 10px;border-bottom:1px solid #e2e8f0;vertical-align:top;color:#1e293b;overflow-wrap:anywhere}
+.reptbl tr.ok td{background:#f0fdf4}
+.reptbl tr.no td{background:#fef2f2}
+.reptbl td.res{font-weight:800;white-space:nowrap}
+.reptbl tr.ok td.res{color:#15803d}
+.reptbl tr.no td.res{color:#b91c1c}
+.reptbl .alt{display:block;font-size:11.5px;color:#64748b}
+.reptxt{white-space:pre-wrap;background:#f8fafc;border:1px solid #e2e8f0;border-radius:4px;padding:12px 14px;font:14px/1.7 Georgia,'Times New Roman',serif;color:#1e293b}
+.reptxt.ui{font:13.5px/1.6 'Plus Jakarta Sans',Arial,sans-serif}
+.repsec details summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}
+@media (max-width:600px){.done{padding:12px 8px}.done-card{padding:22px 14px}.reptbl{font-size:12.5px}.reptbl th,.reptbl td{padding:6px}}
+.discl{font-size:11px;color:#64748b;text-align:center;padding:10px 20px 24px;line-height:1.5}
+
+/* contrast themes */
+body.c-wb{--paper:#000;--ink:#fff;--chrome:#000;--phead:#1a1a1a;--phead-line:#444}
+body.c-yb{--paper:#000;--ink:#ffeb3b;--chrome:#000;--phead:#1a1a1a;--phead-line:#555}
+body.c-wb .tb,body.c-yb .tb,body.c-wb .bnav,body.c-yb .bnav{border-color:#444}
+body.c-wb .ib,body.c-yb .ib,body.c-wb .bpart,body.c-yb .bpart,body.c-wb .qn,body.c-yb .qn,body.c-wb .tb-id span,body.c-yb .tb-id span,body.c-wb .bpart .cnt,body.c-yb .bpart .cnt{color:var(--ink)}
+body.c-wb .bpart.on,body.c-yb .bpart.on{background:#000}
+body.c-wb .qin,body.c-yb .qin,body.c-wb select.qsel,body.c-yb select.qsel,body.c-wb textarea.essay,body.c-yb textarea.essay{background:#000;color:var(--ink);border-color:var(--ink)}
+body.c-wb .qin::placeholder,body.c-yb .qin::placeholder{color:var(--ink)}
+body.c-wb .opt:hover,body.c-yb .opt:hover,body.c-wb .opt.sel,body.c-yb .opt.sel{background:#222}
+body.c-wb .mcq.cur,body.c-yb .mcq.cur{background:#111}
+body.c-wb .tbl th,body.c-yb .tbl th{background:#222}
+body.c-wb .tb-logo,body.c-yb .tb-logo{background:#fff;border-radius:3px}
+body.c-wb .bsubmit,body.c-yb .bsubmit{background:#222;color:var(--ink)}
+body.c-wb .passage .ps,body.c-yb .passage .ps{color:var(--ink)}
+body.c-wb mark.hl,body.c-yb mark.hl{background:#5b4b00;color:#fff}
+
+@media (max-width:860px){
+  .pre-wrap{grid-template-columns:1fr}
+  .glance{grid-template-columns:repeat(2,1fr)}
+  .tb-c{position:static;transform:none}
+  .tb-id span{max-width:110px}
+  .split{flex-direction:column}
+  .pane-l{flex:0 0 auto;max-height:45%;border-bottom:3px solid #bbb}
+  .divider{display:none}
+  .bpart.on .qnums{overflow-x:auto}
+  .vol input{width:60px}
+}
+
+body.spk-mode .bnav,body.spk-mode .arrows,body.spk-mode .flagfab{display:none!important}
+.spk{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:330px 1fr;gap:20px;padding:16px 20px 24px;font-family:'Plus Jakarta Sans',Arial,sans-serif}
+.exam{background:#fff;border:1px solid #dde3ea;border-top:3px solid var(--navy);border-radius:6px;color:#1e293b;padding:22px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:420px}
+.orbwrap{position:relative;width:96px;height:96px;margin:18px 0 12px;display:grid;place-items:center}
+.orb{width:96px;height:96px;border-radius:50%;background:#e8edf3;border:2px solid #cfd8e3;display:grid;place-items:center;transition:border-color .2s}
+.orb i{font-size:50px;color:#8a9ab0}
+.ring{display:none}
+.talking .orb{border-color:var(--navy)}
+.listening .orb{border-color:#c8283c}
+.exam h3{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-weight:800;color:var(--navy);font-size:17px}
+.exam .role{font-size:12px;color:#64748b;margin-top:2px}
+.exam .state{margin-top:12px;font-size:13px;color:#334155;min-height:20px;font-weight:600}
+.exam .ai-pill{color:#64748b}
+.steps{display:flex;gap:6px;margin-top:auto;padding-top:18px;width:100%}
+.steps div{flex:1;padding:8px 4px;border-radius:4px;background:#f3f5f8;border:1px solid #e2e8f0;font-size:11.5px;font-weight:700;color:#64748b}
+.steps div.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.steps div.done{color:#15803d}
+.work{display:flex;flex-direction:column;gap:14px;min-width:0}
+.qcard{background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:18px 20px}
+.qcard .lab{font-size:11.5px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;display:flex;justify-content:space-between;gap:10px}
+.qcard .qt{font-size:19px;line-height:1.5;color:#0f172a;font-weight:600;min-height:28px}
+.qcard .qt.blur{filter:blur(6px);user-select:none}
+.cue{border:1px solid #0a192f;border-radius:4px;padding:16px 18px;background:#fff;line-height:1.7;color:#0f172a}
+.cue h4{font-size:17px;margin-bottom:6px}
+.cue ul{padding-left:20px}
+.prepnotes{width:100%;min-height:110px;margin-top:10px;border:1px solid #cbd5e1;border-radius:4px;padding:10px;font:inherit;font-size:14px;resize:vertical}
+.recp{background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:16px 18px;color:#1e293b;display:flex;flex-direction:column;gap:12px}
+.recrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.recdot{width:12px;height:12px;border-radius:50%;background:#cbd5e1}
+.recdot.on{background:#ef4444;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.35}}
+.rectime{font-family:ui-monospace,Consolas,monospace;font-size:20px;font-weight:700;color:#0f172a}
+.recmax{font-size:12px;color:#64748b}
+.recbar{flex:1;height:6px;background:#e8edf3;border-radius:4px;overflow:hidden;min-width:120px}
+.recbar i{display:block;height:100%;width:0;background:var(--navy)}
+#wave{width:100%;height:70px;display:block;border-radius:4px;background:#f6f8fa}
+.live{font-size:13.5px;color:#334155;line-height:1.55;min-height:20px;max-height:90px;overflow:auto}
+.live em{color:#94a3b8}
+.recbtns{display:flex;gap:10px;flex-wrap:wrap}
+.miccheck{border:1px solid #ccc;border-radius:6px;padding:14px 16px;margin-top:18px;background:#fafafa;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.meter{width:180px;height:10px;background:#e5e7eb;border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:#15803d;transition:width .08s}
+.cliplist{text-align:left;margin-top:16px;display:grid;gap:8px;max-height:320px;overflow:auto}
+.cliplist div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;font-size:12.5px;color:#334155}
+.cliplist audio{width:100%;height:34px;margin-top:4px}
+@media (max-width:860px){.spk{grid-template-columns:1fr}.exam{min-height:0}}
+</style>
+</head>
+<body>
+<div id="scrLogin" class="screen pre"></div>
+<div id="scrInstr" class="screen hidden"></div>
+<div id="scrTest" class="screen hidden"></div>
+<div id="scrSubmit" class="screen hidden"></div>
+<div id="scrDone" class="screen done hidden"></div>
+
+<div id="testBody" class="hidden">
+ <input type="hidden" data-q="1"><input type="hidden" data-q="2"><input type="hidden" data-q="3">
+ <div class="spk">
+  <div class="exam" id="exam">
+   <div class="ai-pill">Examiner</div>
+   <div class="orbwrap" id="orbwrap"><div class="orb"><i class="ti ti-user"></i></div></div>
+   <h3>Ava</h3><div class="role">IELTS Speaking Examiner</div>
+   <div class="state" id="exState">Getting ready…</div>
+   <label style="font-size:12px;color:#64748b;margin-top:14px;display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="showText" checked style="accent-color:#0a192f"> Show question text</label>
+   <div class="steps"><div id="st0">Part 1<br><span style="font-weight:500">Interview</span></div><div id="st1">Part 2<br><span style="font-weight:500">Long turn</span></div><div id="st2">Part 3<br><span style="font-weight:500">Discussion</span></div></div>
+  </div>
+  <div class="work">
+   <div class="qcard"><div class="lab"><span id="qLab">Welcome</span><span id="qCount"></span></div><div class="qt" id="qText">The examiner will begin shortly.</div><div id="cueBox"></div></div>
+   <div class="recp">
+    <div class="recrow"><span class="recdot" id="recDot"></span><span class="rectime" id="recTime">0:00</span><span class="recmax" id="recMax"></span><div class="recbar"><i id="recBar"></i></div></div>
+    <canvas id="wave" width="800" height="70"></canvas>
+    <div class="live" id="live"><em>Your words will appear here as you speak (Chrome and Edge only).</em></div>
+    <div class="recbtns" id="recBtns"></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<script>
+/* =====================================================================
+   BACK BENCHERS · IELTS SIMULATOR · SHARED ENGINE  (window.BB)
+   Pages call BB.init(CONFIG). See each page's PAGE CONFIG block.
+   ===================================================================== */
+const BB = (() => {
+  const LOGO = 'https://raw.githubusercontent.com/wattoat/bbeduLogo/refs/heads/main/logo-transparent.png';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let C = null, S = null, LS = '', curQ = 1, tmr = null, notes = [];
+
+  /* ---------- utilities ---------- */
+  function uid(prefix) {
+    const d = new Date(), p = n => String(n).padStart(2, '0');
+    return prefix + '-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+  }
+  function save() { if (!S) return; try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { } }
+  function clearSaved() { try { localStorage.removeItem(LS); } catch (e) { } }
+  async function post(obj, tries = 1) {
+    if (!C.SCRIPT_URL) return { ok: false, offline: true };
+    for (let i = 0; i < tries; i++) {
+      try {
+        const r = await fetch(C.SCRIPT_URL, { method: 'POST', body: JSON.stringify(obj) });
+        const j = await r.json();
+        if (j && j.ok) return j;
+        if (i === tries - 1) return j || { ok: false };
+      } catch (e) { if (i === tries - 1) return { ok: false, error: String(e) }; }
+      await new Promise(r => setTimeout(r, 1500 * (i + 1)));
+    }
+  }
+  function decode(s) {   // transcripts are stored reversed + base64 so they are not readable in page source
+    try { const b = atob(s.split('').reverse().join('')); return JSON.parse(decodeURIComponent(escape(b))); } catch (e) { return null; }
+  }
+  function show(id) { $$('.screen').forEach(x => x.classList.add('hidden')); $('#' + id).classList.remove('hidden'); }
+  function modal(title, html, buttons) {
+    return new Promise(res => {
+      const ov = document.createElement('div'); ov.className = 'ov';
+      ov.innerHTML = `<div class="modal" role="dialog" aria-modal="true"><h3>${title}</h3><div>${html}</div><div class="acts"></div></div>`;
+      const acts = $('.acts', ov);
+      (buttons || [['OK', 'pri', true]]).forEach(([l, cls, v]) => {
+        const b = document.createElement('button'); b.className = 'mbtn ' + (cls || ''); b.textContent = l;
+        b.onclick = () => { ov.remove(); res(v); }; acts.appendChild(b);
+      });
+      document.body.appendChild(ov);
+      const pri = $('.mbtn.pri', ov); if (pri) pri.focus();
+    });
+  }
+  function toast(msg, ms = 5000) {
+    const n = document.createElement('div'); n.className = 'notif'; n.innerHTML = '<span>&#128276;</span><span>' + msg + '</span>';
+    document.body.appendChild(n); setTimeout(() => n.remove(), ms);
+    notes.unshift({ t: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), m: msg });
+    const bell = $('#bbBell'); if (bell) bell.classList.add('has');
+  }
+
+  /* ---------- pre-test screen ---------- */
+  function renderLogin() {
+    const saved = (() => { try { return JSON.parse(localStorage.getItem('bb-ielts-cand') || 'null'); } catch (e) { return null; } })() || {};
+    $('#scrLogin').innerHTML = `
+    <div class="pre-top"><div class="pre-brand"><img src="${LOGO}" alt="Back Benchers"><div><div class="t">Back Benchers <span>— IELTS</span></div><div class="s">Computer-Delivered Test Simulator</div></div></div>
+    <div class="ai-pill">Mock Test</div></div>
+    <div class="pre-wrap">
+      <div class="pre-hero">
+        <div class="ai-pill"><i class="ti ti-${C.icon}"></i>${esc(C.variant || 'Academic')} · ${esc(C.moduleName)}</div>
+        <h1>IELTS <span>${esc(C.moduleName)}</span> Test</h1>
+        <p>${C.blurb}</p>
+        <div class="glance">${C.glance.map(g => `<div><b>${g[0]}</b>${g[1]}</div>`).join('')}</div>
+        <ul class="feat">${C.features.map(f => `<li><i class="ti ti-${f[0]}"></i><span>${f[1]}</span></li>`).join('')}</ul>
+      </div>
+      <div class="card">
+        <h2>Candidate details</h2>
+        <div class="sub">Please use the same email address for every module so that your overall band can be calculated.</div>
+        ${C.SCRIPT_URL ? '' : '<div class="warnbox"><b>Practice mode:</b> the results server is not connected yet, so answers will not be recorded or scored. (Faculty: paste the Apps Script web-app URL into SCRIPT_URL.)</div>'}
+        <div class="fld"><label>Full name *</label><input id="fName" autocomplete="name" value="${esc(saved.name || '')}" placeholder="As on your passport"></div>
+        <div class="fld"><label>Email address *</label><input id="fEmail" type="email" autocomplete="email" value="${esc(saved.email || '')}" placeholder="you@example.com"></div>
+        <div class="row2">
+          <div class="fld"><label>Phone</label><input id="fPhone" autocomplete="tel" value="${esc(saved.phone || '')}" placeholder="Optional"></div>
+          <div class="fld"><label>Batch / class</label><input id="fBatch" value="${esc(saved.batch || '')}" placeholder="e.g. IELTS Dec-A"></div>
+        </div>
+        <div class="fld"><label>Parent / guardian email</label><input id="fParent" type="email" value="${esc(saved.parent || '')}" placeholder="Optional — receives the result too"></div>
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#334155;margin:6px 0 14px;line-height:1.45"><input type="checkbox" id="fAgree" style="margin-top:2px;accent-color:#0a192f"> I will complete this test on my own, without notes, dictionaries, translators or AI tools, and I will not leave the test window.</label>
+        <button class="btn btn-gold w100" id="fGo"><i class="ti ti-arrow-right"></i> Continue</button>
+        <div class="err" id="fErr"></div>
+        <div class="note-s">Tip: use a laptop or desktop with Chrome or Edge${C.module === 'listening' || C.module === 'speaking' ? ', and wear headphones' : ''}. If this page is inside a small window, press <b>Full screen</b> (top-right) once the test opens.</div>
+      </div>
+    </div>
+    <div class="discl">Back Benchers IELTS Simulator is an independent practice tool. It is not affiliated with, or endorsed by, IELTS, the British Council, IDP or Cambridge University Press &amp; Assessment. Bands shown are indicative.</div>`;
+    $('#fGo').onclick = () => {
+      const v = id => $('#' + id).value.trim();
+      const name = v('fName'), email = v('fEmail').toLowerCase();
+      if (name.length < 2) return $('#fErr').textContent = 'Please enter your full name.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return $('#fErr').textContent = 'Please enter a valid email address.';
+      if (v('fParent') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('fParent'))) return $('#fErr').textContent = 'The parent email does not look right.';
+      if (!$('#fAgree').checked) return $('#fErr').textContent = 'Please tick the declaration to continue.';
+      const cand = { name, email, phone: v('fPhone'), batch: v('fBatch'), parent: v('fParent').toLowerCase() };
+      try { localStorage.setItem('bb-ielts-cand', JSON.stringify(cand)); } catch (e) { }
+      S = { stage: 'instr', cand, attemptId: uid(C.idPrefix), answers: {}, flags: [], part: 0, tabSwitches: 0, blurs: 0, startedAt: null, remaining: null, extra: {} };
+      save();
+      post({ action: 'start', module: C.module, attemptId: S.attemptId, candidate: cand, ua: navigator.userAgent });
+      renderInstr();
+    };
+  }
+
+  function renderInstr() {
+    $('#scrInstr').innerHTML = `<div class="tb"><div class="tb-l"><img class="tb-logo" src="${LOGO}" alt=""><div class="tb-id"><b>Test taker ID</b><span>${esc(S.cand.name)} · ${esc(S.attemptId)}</span></div></div><div class="tb-r"><button class="ib" title="Full screen" onclick="BB.fullscreen()"><i class="ti ti-maximize"></i></button></div></div>
+    <div class="instr"><div class="instr-box">${C.instructionsHTML}<div class="startbar" id="startbar"><button class="btn-start" id="bStart">Start test</button><span style="color:#555;font-size:13px">The timer starts when you click <b>Start test</b>.</span></div></div></div>`;
+    show('scrInstr');
+    if (C.onInstr) C.onInstr($('#startbar'));
+    $('#bStart').onclick = () => startTest(false);
+  }
+
+  /* ---------- test chrome ---------- */
+  function buildChrome() {
+    const body = $('#testBody');
+    const scr = $('#scrTest');
+    scr.innerHTML = `
+    <div class="tb"><div class="tb-l"><img class="tb-logo" src="${LOGO}" alt="Back Benchers"><div class="tb-id"><b>Test taker ID</b><span>${esc(S.cand.name)} · ${esc(S.attemptId)}</span></div></div>
+      <div class="tb-c"><div class="timer" id="bbTimer" title="Click to hide / show the time"><i class="ti ti-clock"></i><span class="tt" id="bbTT">--</span></div></div>
+      <div class="tb-r">${C.module === 'listening' ? '<div class="vol" title="Volume"><i class="ti ti-volume" style="font-size:20px"></i><input type="range" id="bbVol" min="0" max="1" step="0.05" value="1"></div>' : ''}
+        <button class="ib" title="Connection OK"><i class="ti ti-wifi"></i></button>
+        <button class="ib" id="bbBell" title="Notifications"><i class="ti ti-bell"></i><span class="badge"></span></button>
+        <button class="ib" id="bbMenu" title="Options"><i class="ti ti-menu-2"></i></button>
+        <button class="ib" title="Full screen" onclick="BB.fullscreen()"><i class="ti ti-maximize"></i></button></div></div>
+    <div class="main" id="bbMain"><div class="phead" id="bbPhead"></div></div>
+    <div class="bnav"><div class="bparts" id="bbParts"></div><button class="bsubmit" id="bbSub" title="Review and submit"><i class="ti ti-check"></i></button></div>`;
+    const main = $('#bbMain');
+    body.classList.remove('hidden');
+    body.style.cssText = 'flex:1;min-height:0;display:flex;flex-direction:column';
+    main.appendChild(body);
+    if (C.nav !== false) {
+      main.insertAdjacentHTML('beforeend', `<button class="flagfab" id="bbFlag"><i class="ti ti-flag"></i> Review</button><div class="arrows"><button id="bbPrev" aria-label="Previous">&#8592;</button><button id="bbNext" aria-label="Next">&#8594;</button></div>`);
+      $('#bbPrev').onclick = () => step(-1); $('#bbNext').onclick = () => step(1);
+      $('#bbFlag').onclick = () => toggleFlag(curQ);
+    }
+    $('#bbTimer').onclick = () => $('#bbTimer').classList.toggle('hid');
+    $('#bbMenu').onclick = openOptions;
+    $('#bbBell').onclick = () => { $('#bbBell').classList.remove('has'); modal('Notifications', notes.length ? notes.map(n => `<p><b>${n.t}</b> — ${n.m}</p>`).join('') : '<p>No notifications.</p>'); };
+    $('#bbSub').onclick = openSubmit;
+    // delegated answer tracking
+    body.addEventListener('input', onAnswer); body.addEventListener('change', onAnswer);
+    body.addEventListener('focusin', e => { const q = qOf(e.target); if (q) setCur(q, false); });
+    body.addEventListener('click', e => { const m = e.target.closest('.mcq'); if (m && m.dataset.qbox) setCur(+m.dataset.qbox.split(',')[0], false); });
+    initDivider(); initHighlighter();
+    document.addEventListener('visibilitychange', () => {
+      if (!S || S.stage !== 'test') return;
+      if (document.hidden) { S.tabSwitches++; save(); }
+      else toast('You left the test window. This has been recorded for your faculty.');
+    });
+    window.addEventListener('blur', () => { if (S && S.stage === 'test') { S.blurs++; } });
+    $$('.qin').forEach(i => { i.setAttribute('autocomplete', 'off'); i.setAttribute('spellcheck', 'false'); i.setAttribute('autocorrect', 'off'); i.setAttribute('autocapitalize', 'off'); });
+  }
+
+  function qOf(el) {
+    if (!el) return null;
+    const d = el.closest('[data-q]'); if (d) return +d.dataset.q;
+    const b = el.closest('[data-qbox]'); if (b) return +b.dataset.qbox.split(',')[0];
+    return null;
+  }
+  function allQ() { const a = []; C.parts.forEach(p => { for (let i = p.from; i <= p.to; i++) a.push(i); }); return a; }
+  function partOf(n) { return C.parts.findIndex(p => n >= p.from && n <= p.to); }
+
+  /* answers: text/select [data-q], radio name=q{n}, checkbox group [data-qs="21,22"] */
+  function getAns(n) {
+    const el = $(`[data-q="${n}"]`, $('#testBody'));
+    if (el && (el.tagName === 'INPUT' || el.tagName === 'SELECT' || el.tagName === 'TEXTAREA')) return el.value.trim();
+    const r = $(`input[name="q${n}"]:checked`); if (r) return r.value;
+    const g = $$('[data-qs]').find(x => x.dataset.qs.split(',').map(Number).includes(n));
+    if (g) {
+      const qs = g.dataset.qs.split(',').map(Number), picked = $$('input:checked', g).map(i => i.value).sort();
+      return picked[qs.indexOf(n)] || '';
+    }
+    return '';
+  }
+  function collect() { const o = {}; allQ().forEach(n => o[n] = getAns(n)); return o; }
+  function snapshot() {   // raw control state, for resume
+    const o = {};
+    $$('#testBody [data-q]').forEach(el => { if ('value' in el) o['v' + el.dataset.q] = el.value; });
+    $$('#testBody input[type=radio]:checked, #testBody input[type=checkbox]:checked').forEach(el => { o['c|' + el.name + '|' + el.value] = 1; });
+    return o;
+  }
+  function restore(o) {
+    Object.keys(o || {}).forEach(k => {
+      if (k[0] === 'v') { const el = $(`#testBody [data-q="${k.slice(1)}"]`); if (el && 'value' in el) el.value = o[k]; }
+      else if (k.startsWith('c|')) { const [, name, val] = k.split('|'); const el = $(`#testBody input[name="${name}"][value="${val}"]`); if (el) el.checked = true; }
+    });
+    $$('#testBody .opt input').forEach(i => i.closest('.opt').classList.toggle('sel', i.checked));
+  }
+  function onAnswer(e) {
+    const t = e.target;
+    if (t.type === 'checkbox' && t.closest('[data-qs]')) {   // "choose TWO" — limit selections
+      const g = t.closest('[data-qs]'), max = g.dataset.qs.split(',').length, on = $$('input:checked', g);
+      if (on.length > max) { t.checked = false; toast('Choose ' + (max === 2 ? 'TWO' : max) + ' answers only.', 2500); }
+    }
+    if (t.closest('.opt')) $$('.opt input', t.closest('.mcq') || t.closest('[data-qs]') || document).forEach(i => i.closest('.opt').classList.toggle('sel', i.checked));
+    S.answers = snapshot(); save(); renderNav();
+    if (C.onAnswer) C.onAnswer(t);
+  }
+
+  function renderNav() {
+    if (!$('#bbParts')) return;
+    const pi = S.part;
+    $('#bbParts').innerHTML = C.parts.map((p, i) => {
+      const qs = []; for (let n = p.from; n <= p.to; n++) qs.push(n);
+      const done = qs.filter(n => getAns(n) !== '').length;
+      if (i === pi && C.showNums !== false && qs.length > 1) {
+        return `<button class="bpart on" data-p="${i}"><span class="lbl">${p.label}</span><span class="qnums">${qs.map(n => `<span class="qn${getAns(n) !== '' ? ' ans' : ''}${n === curQ ? ' cur' : ''}${S.flags.includes(n) ? ' flag' : ''}" data-n="${n}">${n}</span>`).join('')}</span></button>`;
+      }
+      return `<button class="bpart${i === pi ? ' on' : ''}" data-p="${i}"><span class="lbl">${p.label}</span><span class="cnt">${done} of ${qs.length}</span></button>`;
+    }).join('');
+    $$('#bbParts .bpart').forEach(b => b.onclick = e => {
+      const qn = e.target.closest('.qn');
+      if (qn) goQ(+qn.dataset.n); else if (+b.dataset.p !== S.part) goQ(C.parts[+b.dataset.p].from);
+    });
+    const fb = $('#bbFlag'); if (fb) fb.classList.toggle('on', S.flags.includes(curQ));
+    const all = allQ(); if ($('#bbPrev')) { $('#bbPrev').disabled = curQ <= all[0]; $('#bbNext').disabled = curQ >= all[all.length - 1]; }
+  }
+  function showPart(i) {
+    S.part = i;
+    $$('#testBody .part').forEach(p => p.classList.toggle('on', +p.dataset.part === i));
+    $('#bbPhead').innerHTML = C.parts[i].header || '';
+    $('#bbPhead').classList.toggle('hidden', !C.parts[i].header);
+    if (C.onPart) C.onPart(i);
+    save();
+  }
+  function qEl(n) { return $(`#testBody [data-q="${n}"]`) || $$('#testBody [data-qbox]').find(b => b.dataset.qbox.split(',').map(Number).includes(n)); }
+  function setCur(n, scroll) {
+    curQ = n;
+    $$('#testBody .cur').forEach(x => x.classList.remove('cur'));
+    const el = qEl(n);
+    if (el) { (el.classList.contains('qin') || el.classList.contains('mcq')) && el.classList.add('cur'); if (scroll) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    renderNav();
+  }
+  function goQ(n) {
+    const p = partOf(n); if (p < 0) return;
+    if (p !== S.part) showPart(p);
+    setCur(n, true);
+    const el = qEl(n);
+    if (el && el.matches('input.qin,select,textarea')) setTimeout(() => el.focus({ preventScroll: true }), 50);
+  }
+  function step(d) { const a = allQ(); const i = a.indexOf(curQ); const n = a[Math.max(0, Math.min(a.length - 1, i + d))]; goQ(n); }
+  function toggleFlag(n) { const i = S.flags.indexOf(n); i < 0 ? S.flags.push(n) : S.flags.splice(i, 1); save(); renderNav(); }
+
+  /* ---------- timer ---------- */
+  const timer = {
+    start(sec, onEnd) {
+      clearInterval(tmr); S.remaining = sec; timer.onEnd = onEnd; timer.label = null; timer.tick(true);
+      tmr = setInterval(() => timer.tick(), 1000);
+    },
+    tick(first) {
+      if (timer.label) { $('#bbTT').textContent = timer.label; return; }
+      if (!first) S.remaining--;
+      const r = Math.max(0, S.remaining), m = Math.ceil(r / 60);
+      $('#bbTT').textContent = r > 60 ? m + ' minutes left' : r + ' seconds left';
+      $('#bbTimer').classList.toggle('warn', r <= 300);
+      if (!first && (r === 600 || r === 300 || r === 60)) toast(r === 60 ? 'One minute left.' : (r / 60) + ' minutes left.');
+      if (r % 10 === 0) save();
+      if (r <= 0) { clearInterval(tmr); timer.onEnd && timer.onEnd(); }
+    },
+    setLabel(t) { timer.label = t; if ($('#bbTT')) $('#bbTT').textContent = t; if ($('#bbTimer')) $('#bbTimer').classList.remove('warn'); },
+    stop() { clearInterval(tmr); },
+    elapsed() { return S.startedAt ? Math.round((Date.now() - S.startedAt) / 1000) : 0; }
+  };
+
+  /* ---------- options ---------- */
+  function openOptions() {
+    const pg = document.createElement('div'); pg.className = 'optpage';
+    const main = () => {
+      pg.innerHTML = `<button class="x" aria-label="Close">&#10006;</button><h2>Options</h2><div class="optlist">
+      <button class="red" data-a="sub"><i class="ti ti-send"></i>Go to submission page<span class="chev">&#8250;</span></button></div><div style="height:12px"></div>
+      <div class="optlist"><button data-a="con"><i class="ti ti-contrast"></i>Contrast<span class="chev">&#8250;</span></button><button data-a="ts"><i class="ti ti-zoom-in"></i>Text size<span class="chev">&#8250;</span></button><button data-a="help"><i class="ti ti-help-circle"></i>Help with this test<span class="chev">&#8250;</span></button></div>`;
+      $('.x', pg).onclick = () => pg.remove();
+      $$('[data-a]', pg).forEach(b => b.onclick = () => {
+        const a = b.dataset.a;
+        if (a === 'sub') { pg.remove(); openSubmit(); }
+        if (a === 'con') sub('Contrast', [['Black on white', ''], ['White on black', 'c-wb'], ['Yellow on black', 'c-yb']], 'c-', 'con');
+        if (a === 'ts') sub('Text size', [['Regular', ''], ['Large', 'ts-l'], ['Extra large', 'ts-xl']], 'ts-', 'ts');
+        if (a === 'help') { pg.remove(); modal('Help', C.helpHTML || '<p>Use the arrows or the question numbers at the bottom to move between questions. Click the tick at the bottom right to review and submit.</p>'); }
+      });
+    };
+    const sub = (title, opts, prefix, key) => {
+      const cur = Array.from(document.body.classList).find(c => c.startsWith(prefix)) || '';
+      pg.innerHTML = `<button class="x" aria-label="Back">&#8592;</button><h2>${title}</h2><div class="optlist">${opts.map(o => `<button data-c="${o[1]}" class="${o[1] === cur ? 'chk' : ''}">${o[0]}</button>`).join('')}</div>`;
+      $('.x', pg).onclick = main;
+      $$('[data-c]', pg).forEach(b => b.onclick = () => {
+        Array.from(document.body.classList).filter(c => c.startsWith(prefix)).forEach(c => document.body.classList.remove(c));
+        if (b.dataset.c) document.body.classList.add(b.dataset.c);
+        try { localStorage.setItem('bb-ielts-' + key, b.dataset.c); } catch (e) { }
+        sub(title, opts, prefix, key);
+      });
+    };
+    main(); document.body.appendChild(pg);
+  }
+  function applyPrefs() { try { ['con', 'ts'].forEach(k => { const v = localStorage.getItem('bb-ielts-' + k); if (v) document.body.classList.add(v); }); } catch (e) { } }
+  function fullscreen() {
+    const d = document.documentElement;
+    if (document.fullscreenElement) return document.exitFullscreen();
+    (d.requestFullscreen ? d.requestFullscreen() : Promise.reject()).catch(() => toast('Full screen is blocked inside this page. Use your browser’s full screen (F11) instead.'));
+  }
+
+  /* ---------- split divider ---------- */
+  function initDivider() {
+    $$('#testBody .divider').forEach(dv => {
+      dv.addEventListener('pointerdown', e => {
+        const sp = dv.parentElement, left = dv.previousElementSibling, r = sp.getBoundingClientRect();
+        dv.setPointerCapture(e.pointerId);
+        const mv = ev => { const pct = Math.min(80, Math.max(20, (ev.clientX - r.left) / r.width * 100)); left.style.flex = '0 0 ' + pct + '%'; };
+        const up = () => { dv.removeEventListener('pointermove', mv); dv.removeEventListener('pointerup', up); };
+        dv.addEventListener('pointermove', mv); dv.addEventListener('pointerup', up);
+      });
+    });
+  }
+
+  /* ---------- highlighter + notes (right-click, like the real test) ---------- */
+  function initHighlighter() {
+    let menu = null;
+    const close = () => { if (menu) { menu.remove(); menu = null; } };
+    document.addEventListener('click', e => { if (menu && !menu.contains(e.target)) close(); });
+    $('#testBody').addEventListener('contextmenu', e => {
+      const zone = e.target.closest('[data-hl]'); if (!zone) return;
+      const sel = window.getSelection(), mark = e.target.closest('mark.hl');
+      const hasSel = sel && !sel.isCollapsed && zone.contains(sel.anchorNode) && zone.contains(sel.focusNode);
+      if (!hasSel && !mark) return;
+      e.preventDefault(); close();
+      const range = hasSel ? sel.getRangeAt(0).cloneRange() : null;
+      menu = document.createElement('div'); menu.className = 'ctx';
+      menu.style.left = Math.min(e.clientX, innerWidth - 170) + 'px'; menu.style.top = Math.min(e.clientY, innerHeight - 120) + 'px';
+      const items = hasSel ? [['Highlight', () => wrap(range)], ['Notes', () => { const m = wrap(range); if (m[0]) noteFor(m, e); }]] :
+        [['Notes', () => noteFor(groupOf(mark), e)], ['Clear', () => unwrap(groupOf(mark))]];
+      items.forEach(([l, fn]) => { const b = document.createElement('button'); b.textContent = l; b.onclick = () => { close(); fn(); sel && sel.removeAllRanges(); }; menu.appendChild(b); });
+      document.body.appendChild(menu);
+    });
+  }
+  let hlSeq = 0;
+  function wrap(range) {
+    const id = 'h' + (++hlSeq), out = [];
+    const walker = document.createTreeWalker(range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentNode, NodeFilter.SHOW_TEXT);
+    const nodes = []; let n;
+    while ((n = walker.nextNode())) if (range.intersectsNode(n) && n.nodeValue.trim() !== '' && !n.parentNode.closest('input,textarea,select,button')) nodes.push(n);
+    nodes.forEach(t => {
+      let s = 0, e = t.nodeValue.length;
+      if (t === range.startContainer) s = range.startOffset;
+      if (t === range.endContainer) e = range.endOffset;
+      if (e <= s) return;
+      const mid = t.splitText(s); mid.splitText(e - s);
+      const m = document.createElement('mark'); m.className = 'hl'; m.dataset.h = id;
+      mid.parentNode.insertBefore(m, mid); m.appendChild(mid); out.push(m);
+    });
+    return out;
+  }
+  function groupOf(m) { return $$(`mark.hl[data-h="${m.dataset.h}"]`); }
+  function unwrap(ms) { ms.forEach(m => { const p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize(); }); }
+  function noteFor(ms, e) {
+    const pop = document.createElement('div'); pop.className = 'notepop';
+    pop.style.left = Math.min(e.clientX, innerWidth - 280) + 'px'; pop.style.top = Math.min(e.clientY + 10, innerHeight - 160) + 'px';
+    pop.innerHTML = `<textarea placeholder="Type a note…">${esc(ms[0].title || '')}</textarea><div class="acts"><button class="mbtn">Cancel</button><button class="mbtn pri">Save</button></div>`;
+    document.body.appendChild(pop); $('textarea', pop).focus();
+    const [cn, sv] = $$('button', pop);
+    cn.onclick = () => pop.remove();
+    sv.onclick = () => { const v = $('textarea', pop).value.trim(); ms.forEach(m => { m.title = v; m.classList.toggle('noted', !!v); }); pop.remove(); };
+  }
+
+  /* ---------- submission ---------- */
+  function openSubmit() {
+    if (S.stage !== 'test') return;
+    const flags = S.flags;
+    $('#scrSubmit').innerHTML = `<div class="tb"><div class="tb-l"><img class="tb-logo" src="${LOGO}" alt=""><div class="tb-id"><b>Test taker ID</b><span>${esc(S.cand.name)} · ${esc(S.attemptId)}</span></div></div><div class="tb-c"><div class="timer"><i class="ti ti-clock"></i><span id="bbTT2">${$('#bbTT').textContent}</span></div></div><div></div></div>
+    <div class="subpage"><div class="subbox"><h2>Submission</h2><p style="color:#444;line-height:1.6">Check your answers below. Click a number to go back to that question. When you are ready, click <b>Submit and finish</b>. You cannot change your answers after you submit.</p>
+    <div class="legend"><span><i style="background:#111;border-color:#111"></i>Answered</span><span><i></i>Not answered</span><span><i style="box-shadow:inset 0 -4px 0 #b8901f"></i>Marked for review</span></div>
+    ${C.parts.map(p => { const qs = []; for (let n = p.from; n <= p.to; n++) qs.push(n); return `<b>${p.label}</b><div class="subgrid">${qs.map(n => `<button data-n="${n}" class="${getAns(n) !== '' ? 'ans' : ''} ${flags.includes(n) ? 'flag' : ''}">${C.subLabel ? C.subLabel(n) : n}</button>`).join('')}</div>`; }).join('')}
+    <p style="margin:6px 0 18px"><b>${allQ().filter(n => getAns(n) !== '').length}</b> of ${allQ().length} answered.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="mbtn" id="sBack">Return to test</button><button class="mbtn pri" id="sGo">Submit and finish</button></div></div></div>`;
+    show('scrSubmit');
+    const live = setInterval(() => { if ($('#bbTT2') && $('#bbTT')) $('#bbTT2').textContent = $('#bbTT').textContent; else clearInterval(live); }, 1000);
+    $$('#scrSubmit .subgrid button').forEach(b => b.onclick = () => { clearInterval(live); show('scrTest'); goQ(+b.dataset.n); });
+    $('#sBack').onclick = () => { clearInterval(live); show('scrTest'); };
+    $('#sGo').onclick = async () => {
+      const left = allQ().filter(n => getAns(n) === '').length;
+      const ok = await modal('Submit your test?', `<p>${left ? `You have <b>${left}</b> unanswered question${left > 1 ? 's' : ''}. ` : ''}Once you submit, you cannot return to the test.</p>`, [['Cancel', '', false], ['Submit', 'pri', true]]);
+      if (ok) { clearInterval(live); finish('submitted'); }
+    };
+  }
+
+  async function finish(reason) {
+    if (S.stage === 'done' || S.stage === 'sending') return;
+    timer.stop(); S.stage = 'sending'; save();
+    if (C.onBeforeFinish) C.onBeforeFinish();
+    $('#scrDone').innerHTML = `<div class="done-card"><img src="${LOGO}" style="height:54px" alt=""><h2>${reason === 'time' ? 'Time is up' : 'Submitting your test…'}</h2><p>Please wait while your answers are securely recorded. Do not close this page.</p><div class="spin"></div></div>`;
+    show('scrDone');
+    const payload = Object.assign({
+      action: 'submit', module: C.module, attemptId: S.attemptId, candidate: S.cand, reason,
+      answers: collect(), flags: S.flags, startedAt: S.startedAt, timeUsedSec: timer.elapsed(),
+      tabSwitches: S.tabSwitches, blurs: S.blurs, ua: navigator.userAgent
+    }, C.extraPayload ? C.extraPayload() : {});
+    S.lastPayload = payload; save();
+    const res = await post(payload, 3);
+    if (res && res.ok) { S.stage = 'done'; S.result = res; save(); clearSaved(); renderDone(res); }
+    else if (res && res.offline) { S.stage = 'done'; save(); clearSaved(); renderDone({ ok: true, offline: true }); }
+    else renderFail(res);
+  }
+  function renderFail(res) {
+    $('#scrDone').innerHTML = `<div class="done-card"><img src="${LOGO}" style="height:54px" alt=""><h2>We could not reach the results server</h2><p>Your answers are saved on this device. Check your internet connection and click <b>Try again</b>. If it still fails, download your answers and send the file to your faculty.</p>
+    <p style="font-size:12px;color:#94a3b8">${esc((res && res.error) || '')}</p><div style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap"><button class="btn btn-navy" id="rTry"><i class="ti ti-refresh"></i>Try again</button><button class="btn btn-ghost" id="rDl"><i class="ti ti-download"></i>Download my answers</button></div></div>`;
+    $('#rTry').onclick = async () => { $('#rTry').disabled = true; const r = await post(S.lastPayload, 2); if (r && r.ok) { S.stage = 'done'; save(); clearSaved(); renderDone(r); } else renderFail(r); };
+    $('#rDl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S.lastPayload, null, 2)], { type: 'application/json' })); a.download = S.cand.name.replace(/\W+/g, '_') + '_' + C.module + '_' + S.attemptId + '.json'; a.click(); };
+  }
+  function ring(band) {
+    const pct = Math.max(0, Math.min(1, band / 9)), R = 66, L = 2 * Math.PI * R;
+    return `<div class="bandring"><svg width="150" height="150"><circle cx="75" cy="75" r="${R}" stroke="#eef2f7" stroke-width="12" fill="none"/><circle cx="75" cy="75" r="${R}" stroke="url(#gg)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L}" id="ringArc"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#f3e5ab"/><stop offset="1" stop-color="#b8901f"/></linearGradient></defs></svg><div class="v"><div>${band.toFixed(1)}<small>Band</small></div></div></div>`;
+  }
+  function animateRing(band) { const a = $('#ringArc'); if (!a) return; const L = 2 * Math.PI * 66; requestAnimationFrame(() => { a.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)'; a.style.strokeDashoffset = L * (1 - band / 9); }); }
+  /* ---------- result report: shown on screen at the end, downloadable as PDF ---------- */
+  // rep = { title, heading, band, stats: [[value, label]], message (html), sections: [ {title, sub, table: {head, rows, ok}} | {title, sub, text, ui} | {title, html, screenOnly} ], discl }
+  function renderReport(rep) {
+    const sec = x => {
+      let body = '';
+      if (x.table) body = `<div style="overflow-x:auto"><table class="reptbl${x.table.cols ? ' fixed' : ''}">${x.table.cols ? `<colgroup>${x.table.cols.map(w => `<col${w ? ` style="width:${w}"` : ''}>`).join('')}</colgroup>` : ''}<tr>${x.table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${x.table.rows.map((r, i) => {
+        const ok = x.table.ok ? x.table.ok[i] : null;
+        return `<tr class="${ok === true ? 'ok' : ok === false ? 'no' : ''}">${r.map((c, j) => `<td class="${j === r.length - 1 && x.table.ok ? 'res' : ''}">${c && c.html != null ? c.html : esc(c)}</td>`).join('')}</tr>`;
+      }).join('')}</table></div>`;
+      else if (x.text != null) body = `<div class="reptxt${x.ui ? ' ui' : ''}">${esc(x.text) || '<i>(blank)</i>'}</div>`;
+      else body = x.html || '';
+      const inner = `${x.sub ? `<div class="sub">${esc(x.sub)}</div>` : ''}${body}`;
+      return `<div class="repsec">${x.collapsed ? `<details><summary>${esc(x.title)}</summary><div style="margin-top:10px">${inner}</div></details>` : `<h3>${esc(x.title)}</h3>${inner}`}</div>`;
+    };
+    $('#scrDone').innerHTML = `<div class="done-card rep"><img src="${LOGO}" style="height:54px" alt=""><h2>${esc(rep.title)}</h2><p>Thank you, <b>${esc(S.cand.name)}</b>. Reference: <b>${esc(S.attemptId)}</b></p>
+      ${rep.band != null && rep.band !== '' ? ring(+rep.band) : ''}
+      ${rep.stats && rep.stats.length ? `<div class="kv">${rep.stats.map(k => `<div><b>${esc(k[0])}</b>${esc(k[1])}</div>`).join('')}</div>` : ''}
+      ${rep.message || ''}
+      <div class="repacts">${rep.sections && rep.sections.length ? '<button class="btn btn-gold" id="bbPdf"><i class="ti ti-file-download"></i>Download PDF report</button>' : ''}<a class="btn btn-ghost" href="${C.HOME_URL || '#'}" target="_blank" rel="noopener"><i class="ti ti-home"></i>Back to IELTS home</a></div>
+      <div class="repnote" id="bbPdfMsg"></div>
+      ${(rep.sections || []).map(sec).join('')}</div>
+      <div class="discl">${rep.discl || 'Bands are indicative and based on the standard IELTS conversion tables. This is a practice test, not an official IELTS result.'}</div>`;
+    show('scrDone');
+    $('#scrDone').scrollTop = 0;
+    if (rep.band != null && rep.band !== '') animateRing(+rep.band);
+    const b = $('#bbPdf');
+    if (b) b.onclick = async () => {
+      b.disabled = true; $('#bbPdfMsg').textContent = 'Preparing your PDF…';
+      try {
+        const url = await pdfReport(rep);
+        $('#bbPdfMsg').innerHTML = `PDF downloaded. Not in your Downloads folder? <a href="${url}" target="_blank" rel="noopener">Open the PDF in a new tab</a> and save it from there.`;
+      } catch (e) { $('#bbPdfMsg').innerHTML = 'The PDF could not be created (' + esc(e.message || e) + '). Press <b>Ctrl+P</b> and choose <b>Save as PDF</b> instead.'; }
+      b.disabled = false;
+    };
+  }
+
+  /* PDF: built in the browser with jsPDF, so it works without waiting for faculty */
+  const PDF_LIBS = ['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'];
+  function loadScript(src) { return new Promise((res, rej) => { const x = document.createElement('script'); x.src = src; x.onload = res; x.onerror = () => rej(new Error('could not load the PDF tool, check your internet')); document.head.appendChild(x); }); }
+  async function imgData(url) {
+    try { const b = await (await fetch(url)).blob(); return await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.onerror = () => r(null); fr.readAsDataURL(b); }); } catch (e) { return null; }
+  }
+  // the built-in PDF fonts only cover Western characters
+  const pdfText = t => String(t == null ? '' : t).replace(/[‘’`´]/g, "'").replace(/[“”]/g, '"').replace(/[–—−]/g, '-').replace(/…/g, '...').replace(/✓/g, 'Correct').replace(/✗/g, 'Wrong').replace(/·/g, '-').replace(/ /g, ' ').replace(/[^\x09\x0a\x0d\x20-\x7e\xa0-\xff]/g, '');
+  async function pdfReport(rep) {
+    if (!(window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API.autoTable)) { await loadScript(PDF_LIBS[0]); await loadScript(PDF_LIBS[1]); }
+    const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'pt', format: 'a4' });
+    const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 40, NAVY = [10, 25, 47], GOLD = [212, 175, 55];
+    const logo = await imgData(LOGO);
+    doc.setFillColor(...NAVY); doc.rect(0, 0, W, 72, 'F'); doc.setFillColor(...GOLD); doc.rect(0, 72, W, 3, 'F');
+    if (logo) { doc.setFillColor(255, 255, 255); doc.roundedRect(M, 12, 48, 48, 4, 4, 'F'); try { doc.addImage(logo, 'PNG', M + 3, 15, 42, 42); } catch (e) { } }
+    doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.text('Back Benchers - IELTS Mock Test Report', M + 62, 35);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.setTextColor(...GOLD); doc.text(pdfText(rep.heading || rep.title), M + 62, 54);
+    let y = 100;
+    const cand = [['Student', S.cand.name], ['Email', S.cand.email], ['Batch', S.cand.batch || '-'], ['Reference', S.attemptId], ['Date', new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })]];
+    doc.setFontSize(10);
+    cand.forEach(([k, v], i) => { const x = M + (i % 2) * (W - 2 * M) / 2, yy = y + Math.floor(i / 2) * 15; doc.setFont('helvetica', 'bold'); doc.setTextColor(100, 116, 139); doc.text(k + ':', x, yy); doc.setFont('helvetica', 'normal'); doc.setTextColor(15, 23, 42); doc.text(pdfText(v), x + 62, yy); });
+    y += Math.ceil(cand.length / 2) * 15 + 12;
+    const stats = (rep.band != null && rep.band !== '' ? [[(+rep.band).toFixed(1), 'Indicative band']] : []).concat((rep.stats || []).filter(k => !/band/i.test(k[1]) || rep.band == null));
+    if (stats.length) {
+      const bw = (W - 2 * M - (stats.length - 1) * 8) / stats.length;
+      stats.forEach(([v, l], i) => {
+        const x = M + i * (bw + 8);
+        doc.setFillColor(i === 0 && rep.band != null ? 10 : 248, i === 0 && rep.band != null ? 25 : 250, i === 0 && rep.band != null ? 47 : 252); doc.setDrawColor(226, 232, 240); doc.roundedRect(x, y, bw, 48, 3, 3, 'FD');
+        const dark = i === 0 && rep.band != null;
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(17); doc.setTextColor(...(dark ? [255, 255, 255] : [15, 23, 42])); doc.text(pdfText(v), x + bw / 2, y + 23, { align: 'center' });
+        doc.setFontSize(7.5); doc.setTextColor(...(dark ? GOLD : [100, 116, 139])); doc.text(pdfText(l).toUpperCase(), x + bw / 2, y + 38, { align: 'center' });
+      });
+      y += 64;
+    }
+    if (rep.pdfNote) { doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(71, 85, 105); const ls = doc.splitTextToSize(pdfText(rep.pdfNote), W - 2 * M); doc.text(ls, M, y); y += ls.length * 12 + 8; }
+    const need = h => { if (y + h > H - 50) { doc.addPage(); y = 50; } };
+    const heading = (t, sub) => {
+      need(40); doc.setFillColor(...GOLD); doc.rect(M, y - 10, 3, 14, 'F');
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(...NAVY); doc.text(pdfText(t), M + 9, y + 1); y += 16;
+      if (sub) { doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(100, 116, 139); const ls = doc.splitTextToSize(pdfText(sub), W - 2 * M - 9); doc.text(ls, M + 9, y); y += ls.length * 11 + 4; }
+    };
+    (rep.sections || []).filter(x => !x.screenOnly).forEach(x => {
+      need(x.table ? 110 : 70);   // keep a heading together with the start of its table or text
+      heading(x.title, x.sub);
+      if (x.table) {
+        const plain = c => pdfText(c && c.pdf != null ? c.pdf : c && c.html != null ? String(c.html).replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '') : c);
+        doc.autoTable({ startY: y, head: [x.table.head.map(pdfText)], body: x.table.rows.map(r => r.map(plain)), theme: 'grid', margin: { left: M, right: M },
+          styles: { font: 'helvetica', fontSize: 9, cellPadding: 4, textColor: [30, 41, 59], lineColor: [226, 232, 240], lineWidth: .5, overflow: 'linebreak' },
+          headStyles: { fillColor: NAVY, textColor: 255, fontStyle: 'bold' }, columnStyles: x.table.widths || {},
+          didParseCell: d => { if (d.section !== 'body' || !x.table.ok) return; const ok = x.table.ok[d.row.index]; if (ok == null) return; d.cell.styles.fillColor = ok ? [240, 253, 244] : [254, 242, 242]; if (d.column.index === x.table.head.length - 1) { d.cell.styles.fontStyle = 'bold'; d.cell.styles.textColor = ok ? [21, 128, 61] : [185, 28, 28]; } } });
+        y = doc.lastAutoTable.finalY + 22;
+      } else if (x.text != null) {
+        doc.setFont(x.ui ? 'helvetica' : 'times', 'normal'); doc.setFontSize(x.ui ? 9.5 : 10.5); doc.setTextColor(30, 41, 59);
+        const lh = x.ui ? 13 : 14;
+        doc.splitTextToSize(pdfText(x.text) || '(blank)', W - 2 * M - 10).forEach(l => { need(lh); doc.text(l, M + 5, y); y += lh; });
+        y += 14;
+      }
+    });
+    const n = doc.internal.getNumberOfPages();
+    for (let i = 1; i <= n; i++) {
+      doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(148, 163, 184);
+      doc.text(pdfText(`${S.cand.name} - ${S.attemptId}`), M, H - 24); doc.text(`Page ${i} of ${n}`, W - M, H - 24, { align: 'right' });
+      doc.text('Back Benchers IELTS Simulator - practice result, not an official IELTS score.', W / 2, H - 12, { align: 'center' });
+    }
+    const file = `${S.cand.name.replace(/[^\w]+/g, '_')}_IELTS_${C.moduleName}_${S.attemptId}.pdf`;
+    const url = doc.output('bloburl');
+    try { doc.save(file); } catch (e) { window.open(url, '_blank'); }
+    return url;
+  }
+
+  /* Listening & Reading: band + answer key, marked by the server */
+  function keyReport(res) {
+    const rv = res.review || [], byQ = {}; rv.forEach(r => byQ[r.q] = r);
+    const sections = rv.length ? C.parts.map(p => {
+      const rows = [], ok = [];
+      for (let n = p.from; n <= p.to; n++) {
+        const r = byQ[n]; if (!r) continue;
+        const alts = String(r.key || '').split('|').map(x => x.trim()).filter(Boolean);
+        rows.push([String(n), r.a ? r.a : { html: '<span style="color:#94a3b8">(no answer)</span>', pdf: '(no answer)' },
+          { html: `<b>${esc(alts[0] || '')}</b>${alts.length > 1 ? `<span class="alt">also accepted: ${esc(alts.slice(1).join(', '))}</span>` : ''}${r.note ? `<span class="alt">${esc(r.note)}</span>` : ''}`, pdf: alts[0] + (alts.length > 1 ? ' (also: ' + alts.slice(1).join(', ') + ')' : '') + (r.note ? ' - ' + r.note : '') },
+          r.ok ? '✓' : '✗']);
+        ok.push(!!r.ok);
+      }
+      const right = ok.filter(Boolean).length;
+      return { title: `${p.label} · Questions ${p.from}–${p.to}`, sub: `${right} of ${ok.length} correct`, table: { head: ['Q', 'Your answer', 'Correct answer', 'Result'], rows, ok, widths: { 0: { cellWidth: 30 }, 1: { cellWidth: 216 }, 2: { cellWidth: 217 }, 3: { cellWidth: 52 } }, cols: ['44px', '', '', '76px'] } };
+    }) : [];
+    const show = res.showScore !== false;
+    return {
+      title: `${C.moduleName} test submitted`, heading: `${C.moduleName} - result and answer key`,
+      band: show ? res.band : null,
+      stats: show ? [[`${res.raw}/${res.total || 40}`, 'Correct'], [(+res.band).toFixed(1), 'Indicative band'], [Math.round(timer.elapsed() / 60) + ' min', 'Time used']] : [[Math.round(timer.elapsed() / 60) + ' min', 'Time used']],
+      message: rv.length ? '<p>Your answers have been marked. Check each answer against the key below, and download the PDF to keep a copy.</p>' : '<p>Your answers have been recorded.</p>',
+      pdfNote: show ? `Score ${res.raw} out of ${res.total || 40}. Indicative band ${(+res.band).toFixed(1)}, using the standard IELTS ${C.module === 'listening' ? 'Listening' : 'Reading'} conversion table.` : '',
+      sections: sections.concat(C.extraSections ? C.extraSections(res) : [])
+    };
+  }
+  function renderDone(res) {
+    if (res.offline) {
+      $('#scrDone').innerHTML = `<div class="done-card"><img src="${LOGO}" style="height:54px" alt=""><h2>${esc(C.moduleName)} practice run finished</h2><p>This was a practice run, so your answers were not recorded or marked. Ask your faculty for the official link.</p><div class="repacts"><a class="btn btn-navy" href="${C.HOME_URL || '#'}" target="_blank" rel="noopener"><i class="ti ti-home"></i>Back to IELTS home</a></div></div>`;
+      return show('scrDone');
+    }
+    if (C.buildReport) return renderReport(C.buildReport(res));
+    renderReport(keyReport(res));
+  }
+
+  /* ---------- start / resume ---------- */
+  function startTest(resume) {
+    S.stage = 'test';
+    if (!resume) { S.startedAt = Date.now(); }
+    save();
+    buildChrome();
+    if (resume) restore(S.answers);
+    show('scrTest');
+    showPart(S.part || 0);
+    curQ = C.parts[S.part || 0].from; renderNav();
+    if (C.onStart) C.onStart(resume);
+    else timer.start(resume && S.remaining != null ? S.remaining : C.durationMin * 60, () => finish('time'));
+  }
+
+  async function init(cfg) {
+    C = cfg; LS = 'bb-ielts-state-' + C.module;
+    applyPrefs();
+    try { S = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) { S = null; }
+    if (S && (S.stage === 'test' || S.stage === 'sending' || S.stage === 'instr')) {
+      const go = await modal('Continue your test?', `<p>We found an unfinished <b>${C.moduleName}</b> test for <b>${esc(S.cand.name)}</b> on this device.</p><p>Do you want to continue where you left off?</p>`, [['Start again', '', false], ['Continue', 'pri', true]]);
+      if (go) {
+        if (S.stage === 'sending') { renderFail({ error: 'Your previous submission did not finish.' }); show('scrDone'); return; }
+        if (S.stage === 'instr') return renderInstr();
+        return startTest(true);
+      }
+      clearSaved(); S = null;
+    }
+    renderLogin(); show('scrLogin');
+  }
+
+  return { init, post, modal, toast, timer, finish, goQ, showPart, getAns, collect, decode, fullscreen, esc, $, $$, get state() { return S; }, save, ring, animateRing, LOGO, show, renderDone, renderReport, openSubmit };
+})();
+
+</script>
+<script>
+/* =====================================================================
+   PAGE CONFIG — SPEAKING
+   ===================================================================== */
+const CONFIG = {
+  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxcPuR18h3bgESfDu70zmC9JHqadPRe9Tp_UdKAboeBNsrEm4Yi-KLNnBo0aY0eSwdA/exec',        // ← paste your Apps Script web-app URL (ends in /exec)
+  HOME_URL: 'https://sites.google.com/bbedu.in/ielts-portal',          // ← paste the Google Sites URL of the IELTS landing page
+  STANDALONE_URL: 'https://wattoat.github.io/bbedu-ielts-audio/speaking.html'    // ← full-page link to this same file (e.g. GitHub Pages). Google Sites often blocks the microphone inside embedded pages, so students are offered this link.
+};
+// Details passed from the Google Sites page when the test is opened in its own tab (kept in the #hash, never sent anywhere)
+(() => { try { const m = location.hash.match(/cand=([^&]+)/); if (m) { const c = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]))))); localStorage.setItem('bb-ielts-cand', JSON.stringify(c)); history.replaceState(null, '', location.pathname + location.search); } } catch (e) { } })();
+
+/* ---------- question bank: one set is chosen at random for each candidate ---------- */
+const SETS = [
+ { id: 'A', p1topic: 'Music',
+   p1: ['Do you work, or are you a student?', 'What do you enjoy most about your work or studies?', 'How often do you listen to music?', 'What kind of music did you like when you were a child?', 'Do you think it is important for children to learn a musical instrument? Why?', 'Has the way people listen to music changed in recent years?'],
+   cue: { title: 'Describe a time when you helped someone.', points: ['who you helped', 'why they needed help', 'how you helped them'], last: 'and explain how you felt about helping this person.' },
+   follow: 'Do you often help other people?',
+   p3topic: 'helping others in society',
+   p3: ['Why do you think some people enjoy volunteering?', 'Should schools make community service compulsory for students?', 'Do you think people today are less willing to help strangers than in the past?', 'Who should be mainly responsible for caring for elderly people — families or the government?', 'How can technology help people support their local communities?'] },
+ { id: 'B', p1topic: 'Weather',
+   p1: ['Let’s talk about where you live. Do you live in a house or an apartment?', 'What do you like most about the area where you live?', 'What kind of weather do you like best?', 'Does the weather ever affect your mood?', 'Is the weather in your country different now from when you were a child?', 'What do people in your country usually do on rainy days?'],
+   cue: { title: 'Describe a place you have visited that you would like to go back to.', points: ['where it is', 'when you went there', 'what you did there'], last: 'and explain why you would like to go back.' },
+   follow: 'Do you prefer to visit new places or return to places you know?',
+   p3topic: 'tourism and travel',
+   p3: ['Why do you think international travel has become so popular?', 'What are the advantages and disadvantages of tourism for local people?', 'Should governments limit the number of tourists who visit famous places?', 'How might the way people travel change in the future?', 'Is it better to travel alone or in a group? Why?'] },
+ { id: 'C', p1topic: 'Reading',
+   p1: ['Do you work, or are you a student?', 'Why did you choose that job or subject?', 'Do you enjoy reading? Why or why not?', 'What kinds of things do you usually read?', 'Do you prefer reading on paper or on a screen?', 'Did you read a lot when you were younger?'],
+   cue: { title: 'Describe a useful skill that you learned.', points: ['what the skill is', 'when and where you learned it', 'how you learned it'], last: 'and explain why you think this skill is useful.' },
+   follow: 'Was it difficult to learn this skill?',
+   p3topic: 'learning and skills',
+   p3: ['What skills do you think young people need most today?', 'Is it better to learn a skill from a teacher or by yourself, for example online?', 'Why do some adults find it hard to learn new things?', 'Should schools focus more on practical skills than on academic subjects?', 'How do you think artificial intelligence will change the skills people need for work?'] }
+];
+
+/* ---------- state ---------- */
+let SET, stream = null, uploadMode = false, ac = null, analyser = null, raf = 0, recT0 = 0;
+const clips = [];          // {part, q, question, blob, mime, dur, transcript, url, id, status}
+const $ = id => document.getElementById(id);
+const sleep = s => new Promise(r => setTimeout(r, s * 1000));
+const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+/* ---------- examiner voice (browser speech) ---------- */
+let voice = null;
+function pickVoice() {
+  return new Promise(res => {
+    const go = () => {
+      const v = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(x => /^en/i.test(x.lang));
+      voice = v.find(x => /GB|UK/i.test(x.lang + x.name) && /female|libby|sonia|hazel|susan|maisie|serena|kate|google uk english female/i.test(x.name)) || v.find(x => /GB|UK/i.test(x.lang + x.name)) || v.find(x => /female|zira|samantha|aria|jenny/i.test(x.name)) || v[0] || null;
+      return v.length > 0;
+    };
+    if (go() || !window.speechSynthesis) return res();
+    speechSynthesis.onvoiceschanged = () => { go(); res(); }; setTimeout(res, 2500);
+  });
+}
+function say(text) {
+  $('orbwrap').className = 'orbwrap talking'; $('exState').textContent = 'Ava is speaking…';
+  const chunks = text.match(/[^.!?]+[.!?]*\s*/g) || [text];
+  return chunks.reduce((p, c) => p.then(() => new Promise(r => {
+    if (!window.speechSynthesis) return setTimeout(r, c.length * 55);
+    const u = new SpeechSynthesisUtterance(c.trim()); if (voice) u.voice = voice; u.lang = (voice && voice.lang) || 'en-GB'; u.rate = .95; u.pitch = 1.02;
+    let d = false; const f = () => { if (!d) { d = true; r(); } }; u.onend = f; u.onerror = f; setTimeout(f, 4000 + c.length * 110);
+    speechSynthesis.speak(u);
+  })), Promise.resolve()).then(() => { $('orbwrap').className = 'orbwrap'; $('exState').textContent = ''; });
+}
+function beep() {
+  try { const a = ac || new (window.AudioContext || window.webkitAudioContext)(); ac = a; const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; g.gain.value = .08; o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + .18); } catch (e) { }
+}
+
+/* ---------- microphone ---------- */
+async function getMic() {
+  // ask once, then reuse the same microphone for the whole test (no repeated permission prompts)
+  if (stream && stream.getAudioTracks().some(t => t.readyState === 'live')) return stream;
+  if (stream) return stream;
+  stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+  const src = ac.createMediaStreamSource(stream); analyser = ac.createAnalyser(); analyser.fftSize = 512; src.connect(analyser);
+  return stream;
+}
+function level() { const d = new Uint8Array(analyser.fftSize); analyser.getByteTimeDomainData(d); let m = 0; d.forEach(v => m = Math.max(m, Math.abs(v - 128))); return m / 128; }
+function drawWave(active) {
+  const cv = $('wave'), g = cv.getContext('2d'); cancelAnimationFrame(raf);
+  const loop = () => {
+    g.clearRect(0, 0, cv.width, cv.height);
+    const bars = 80, w = cv.width / bars;
+    let d = null; if (active && analyser) { d = new Uint8Array(analyser.frequencyBinCount); analyser.getByteFrequencyData(d); }
+    for (let i = 0; i < bars; i++) {
+      const v = d ? d[Math.floor(i * d.length / bars / 1.6)] / 255 : .03;
+      const h = Math.max(3, v * cv.height * .95);
+      g.fillStyle = active ? `rgba(10,25,47,${.35 + v * .6})` : 'rgba(148,163,184,.45)';
+      g.fillRect(i * w + 1, (cv.height - h) / 2, w - 2, h);
+    }
+    if (active) raf = requestAnimationFrame(loop);
+  };
+  loop();
+}
+
+/* ---------- live transcript (Web Speech API, Chrome/Edge) ---------- */
+// Inside an embedded page (Google Sites) Chrome asks for microphone permission every time speech
+// recognition restarts, so the live transcript is switched off there. The recordings are unaffected.
+const EMBEDDED = (() => { try { return window.top !== window.self; } catch (e) { return true; } })();
+const SR = EMBEDDED ? null : (window.SpeechRecognition || window.webkitSpeechRecognition);
+let sr = null, srFinal = '', srOn = false;
+function startSR() {
+  if (!SR || uploadMode) return;
+  srFinal = ''; srOn = true;
+  try {
+    sr = new SR(); sr.lang = 'en-GB'; sr.continuous = true; sr.interimResults = true;
+    sr.onresult = e => { let interim = ''; for (let i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) srFinal += e.results[i][0].transcript + ' '; else interim += e.results[i][0].transcript; } $('live').innerHTML = BB.esc(srFinal) + '<em>' + BB.esc(interim) + '</em>'; };
+    sr.onend = () => { if (srOn) try { sr.start(); } catch (e) { } };
+    sr.onerror = () => { };
+    sr.start();
+  } catch (e) { }
+}
+function stopSR() { srOn = false; try { sr && sr.stop(); } catch (e) { } return srFinal.trim(); }
+
+/* ---------- record one answer ---------- */
+function record(maxSec, minSec) {
+  return new Promise(async resolve => {
+    $('recMax').textContent = '/ ' + fmt(maxSec) + ' max';
+    $('live').innerHTML = SR && !uploadMode ? '<em>Listening…</em>' : '<em>Recording your answer… speak clearly.</em>';
+    if (uploadMode) {   // the student's own recorder app is running: just time the answer
+      $('live').innerHTML = '<em>Answer now. Your voice recorder is capturing your answer.</em>';
+      const at = (Date.now() - recT0) / 1000, t0 = Date.now(); let done = false;
+      $('recDot').classList.add('on'); $('orbwrap').className = 'orbwrap listening'; $('exState').textContent = 'Your turn to speak';
+      $('recBtns').innerHTML = `<button class="btn btn-gold" id="recStop" disabled><i class="ti ti-player-track-next-filled"></i>Next question</button>`;
+      const stop = () => { if (done) return; done = true; clearInterval(iv); $('recDot').classList.remove('on'); $('orbwrap').className = 'orbwrap'; $('exState').textContent = ''; $('recBtns').innerHTML = ''; $('recBar').style.width = '0';
+        resolve({ blob: null, mime: '', dur: (Date.now() - t0) / 1000, transcript: `Answer starts at ${fmt(at)} in the recording`, at }); };
+      $('recStop').onclick = stop;
+      const iv = setInterval(() => {
+        const s = (Date.now() - t0) / 1000;
+        $('recTime').textContent = fmt(s); $('recBar').style.width = Math.min(100, s / maxSec * 100) + '%';
+        if (s >= (minSec || 3) && $('recStop')) $('recStop').disabled = false;
+        if (s >= maxSec) stop();
+      }, 250);
+      return;
+    }
+    const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+    const mr = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 48000 } : undefined);
+    const chunks = []; mr.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const t0 = Date.now(); let done = false;
+    mr.onstop = () => { const dur = (Date.now() - t0) / 1000; resolve({ blob: new Blob(chunks, { type: mr.mimeType || 'audio/webm' }), mime: mr.mimeType || 'audio/webm', dur, transcript: stopSR() }); };
+    mr.start(1000); startSR();
+    $('recDot').classList.add('on'); $('orbwrap').className = 'orbwrap listening'; $('exState').textContent = 'Ava is listening…';
+    drawWave(true);
+    $('recBtns').innerHTML = `<button class="btn btn-gold" id="recStop" disabled><i class="ti ti-player-stop-filled"></i>Finish answer</button>`;
+    const stop = () => { if (done) return; done = true; clearInterval(iv); mr.state !== 'inactive' && mr.stop(); $('recDot').classList.remove('on'); $('orbwrap').className = 'orbwrap'; $('exState').textContent = ''; drawWave(false); $('recBtns').innerHTML = ''; $('recBar').style.width = '0'; };
+    $('recStop').onclick = stop;
+    const iv = setInterval(() => {
+      const s = (Date.now() - t0) / 1000;
+      $('recTime').textContent = fmt(s); $('recBar').style.width = Math.min(100, s / maxSec * 100) + '%';
+      if (s >= (minSec || 3) && $('recStop')) $('recStop').disabled = false;
+      if (s >= maxSec) stop();
+    }, 250);
+  });
+}
+
+/* ---------- upload each clip as soon as it is recorded ---------- */
+function toB64(blob) { return new Promise(r => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(',')[1]); fr.readAsDataURL(blob); }); }
+function upload(c) {
+  if (!CONFIG.SCRIPT_URL) { c.status = 'local'; return Promise.resolve(); }
+  c.status = 'uploading';
+  c.promise = (async () => {
+    const data = await toB64(c.blob);
+    const ext = (c.blob && c.blob.name && /\.(\w{2,4})$/.test(c.blob.name)) ? c.blob.name.match(/\.(\w{2,4})$/)[1].toLowerCase() : /mp4|m4a/.test(c.mime) ? 'm4a' : /ogg/.test(c.mime) ? 'ogg' : /mpeg|mp3/.test(c.mime) ? 'mp3' : /wav/.test(c.mime) ? 'wav' : 'webm';
+    const r = await BB.post({ action: 'clip', attemptId: BB.state.attemptId, candidate: BB.state.cand, part: c.part, q: c.q, question: c.question, mime: c.mime.split(';')[0], ext, data, dur: Math.round(c.dur), transcript: c.transcript, set: SET.id }, 3);
+    if (r && r.ok) { c.status = 'ok'; c.url = r.url; c.id = r.id; } else c.status = 'failed';
+  })();
+  return c.promise;
+}
+
+function keep(c) {   // in upload mode an answer is just a time marker; otherwise upload the clip now
+  clips.push(c);
+  if (uploadMode) c.status = 'marker'; else upload(c);
+  BB.state.extra.clipCount = clips.length; BB.save();
+}
+
+/* ---------- microphone problems: explain the exact cause, and offer the full-page version ---------- */
+const MIC_POLICY_BLOCKED = (() => { try { const pp = document.permissionsPolicy || document.featurePolicy; return !!(EMBEDDED && pp && pp.allowsFeature && !pp.allowsFeature('microphone')); } catch (e) { return false; } })();
+function standaloneLink() {
+  if (!CONFIG.STANDALONE_URL) return '';
+  let c = ''; try { c = btoa(unescape(encodeURIComponent(localStorage.getItem('bb-ielts-cand') || ''))); } catch (e) { }
+  return CONFIG.STANDALONE_URL + (c ? '#cand=' + encodeURIComponent(c) : '');
+}
+function openTabHTML(lead) {
+  if (!CONFIG.STANDALONE_URL || !EMBEDDED) return '';
+  return `<div style="margin:2px 0 10px">${lead}</div><a class="btn btn-gold" href="${standaloneLink()}" target="_blank" rel="noopener" style="text-decoration:none"><i class="ti ti-external-link"></i>Open the Speaking test in a new tab</a>
+    <div style="font-size:12.5px;color:#64748b;margin-top:8px">Your details are carried over. Close this page once the new tab opens.</div>`;
+}
+function micHelp(e) {
+  const name = e && e.name || '';
+  if (name === 'NotFoundError' || name === 'OverconstrainedError') return { msg: 'No microphone was found.', html: '<b>No microphone found.</b> Plug in headphones with a microphone (or turn on your laptop microphone), then click <b>Test microphone</b> again.' };
+  if (name === 'NotReadableError' || name === 'AbortError') return { msg: 'The microphone is busy.', html: '<b>Another app is using your microphone</b> (for example Zoom, Teams, Meet or WhatsApp). Close that app, then click <b>Test microphone</b> again.' };
+  if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return { msg: 'This browser cannot record here.', html: '<b>This browser cannot record audio on this page.</b> Please use Google Chrome or Microsoft Edge on a laptop.', tab: true };
+  if (MIC_POLICY_BLOCKED || (EMBEDDED && name === 'NotAllowedError' && !micAsked)) return { msg: 'Google Sites is blocking the microphone.', html: '<b>Google Sites does not let this embedded page use your microphone.</b> This is a Google Sites restriction, not a problem with your computer.', tab: true, policy: true };
+  return { msg: 'The microphone is not allowed yet.', tab: true, html: `<b>To allow the microphone:</b>
+    <ol style="margin:6px 0 0 18px;line-height:1.7"><li>Click the <b>microphone</b> or <b>lock</b> icon at the left or right end of the address bar.</li>
+    <li>Set <b>Microphone</b> to <b>Allow</b>, then reload this page.</li><li>Click <b>Test microphone</b> again.</li></ol>` };
+}
+let micAsked = false;   // true once the browser has actually shown (and the student answered) the permission prompt
+
+/* ---------- upload mode: one recording of the whole interview ---------- */
+const DEVICE_HELP = `<ul style="margin:8px 0 0 18px;line-height:1.7">
+  <li><b>Windows laptop:</b> press the Windows key, type <b>Sound Recorder</b> (or Voice Recorder) and open it.</li>
+  <li><b>Mac:</b> open <b>QuickTime Player → File → New Audio Recording</b>, or the <b>Voice Memos</b> app.</li>
+  <li><b>Phone:</b> open the <b>Voice Recorder</b> / <b>Voice Memos</b> app and place the phone next to you.</li></ul>`;
+function startRecorderStep() {
+  return new Promise(res => {
+    $('qLab').textContent = 'Before we begin'; $('qCount').textContent = '';
+    $('qText').textContent = 'Start your voice recorder now and leave it running until the end of the test.';
+    $('cueBox').innerHTML = `<div class="cue" style="font-size:14.5px">Your browser cannot record inside this page, so please use a voice recorder app:${DEVICE_HELP}
+      <p style="margin-top:8px">Press <b>Record</b> in the app, say your full name, then click the button below. Keep the recorder running for the whole test (about 12 minutes). <b>Do not pause it.</b></p></div>`;
+    $('exState').textContent = 'Waiting for you to start recording';
+    $('recBtns').innerHTML = '<button class="btn btn-gold" id="recReady"><i class="ti ti-player-record-filled"></i>My recorder is running, start the test</button>';
+    $('recReady').onclick = () => { recT0 = Date.now(); $('cueBox').innerHTML = ''; $('recBtns').innerHTML = ''; $('exState').textContent = ''; res(); };
+  });
+}
+function uploadFull() {
+  return new Promise(res => {
+    const box = $('cueBox');
+    $('qLab').textContent = 'Last step'; $('qCount').textContent = '';
+    $('qText').textContent = 'Stop your voice recorder, then upload the recording.';
+    $('exState').textContent = 'Waiting for your recording';
+    box.innerHTML = `<div class="cue" style="font-size:14.5px">
+      <p><b>1.</b> Press <b>Stop</b> in your voice recorder app. It saves the file automatically.</p>
+      <p style="margin-top:6px"><b>2.</b> Click <b>Choose file</b> and select the recording.
+        <span style="color:#64748b">Windows: usually in <b>Documents › Sound recordings</b>. Mac: drag it from Voice Memos to the desktop first.</span></p>
+      <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><input type="file" id="fullF" accept="audio/*,video/mp4,.m4a,.mp3,.wav,.aac,.ogg,.webm,.3gp,.amr">
+        <button class="btn btn-gold" id="fullGo" disabled><i class="ti ti-upload"></i>Upload recording</button></div>
+      <div id="fullMsg" style="margin-top:10px;font-size:13.5px"></div>
+      <p style="margin-top:12px;font-size:13px;color:#64748b">Recorded on your phone and can't move the file to this computer? <a href="#" id="fullSkip"><b>Finish without uploading</b></a> and send the file to your faculty with your reference number.</p></div>`;
+    const done = (status, extra) => { clips.push(Object.assign({ part: 0, q: 0, question: 'Full interview recording', dur: (Date.now() - recT0) / 1000, transcript: '', status }, extra || {})); res(); };
+    $('fullF').onchange = () => { const f = $('fullF').files[0]; $('fullGo').disabled = !f;
+      $('fullMsg').innerHTML = f ? (f.size > 30e6 ? '<b style="color:#c8283c">This file is larger than 30 MB.</b> Please send it to your faculty instead.' : `Selected: <b>${BB.esc(f.name)}</b> (${(f.size / 1e6).toFixed(1)} MB)`) : '';
+      if (f && f.size > 30e6) $('fullGo').disabled = true; };
+    $('fullSkip').onclick = ev => { ev.preventDefault(); done('not uploaded'); };
+    $('fullGo').onclick = async () => {
+      const f = $('fullF').files[0]; if (!f) return;
+      const c = { part: 0, q: 0, question: 'Full interview recording', blob: f, mime: f.type || 'audio/mp4', dur: (Date.now() - recT0) / 1000, transcript: 'The whole test in one file. The start time of each answer is listed above.' };
+      if (!CONFIG.SCRIPT_URL) { clips.push(Object.assign(c, { status: 'local' })); return res(); }
+      $('fullGo').disabled = true; $('fullF').disabled = true;
+      $('fullMsg').innerHTML = '<b>Uploading…</b> Please keep this page open. This can take a minute.';
+      await upload(c);
+      if (c.status === 'ok') { clips.push(c); $('fullMsg').innerHTML = '<b style="color:#15803d">Uploaded.</b>'; res(); }
+      else { $('fullMsg').innerHTML = '<b style="color:#c8283c">The upload failed.</b> Check your internet connection and click Upload recording again.'; $('fullGo').disabled = false; $('fullF').disabled = false; }
+    };
+  });
+}
+
+async function ask(part, q, text, maxSec, minSec, label, total) {
+  $('qLab').textContent = `Part ${part}` + (label ? ' · ' + label : ''); $('qCount').textContent = total ? `Question ${q} of ${total}` : '';
+  $('qText').textContent = text; $('qText').classList.toggle('blur', !$('showText').checked);
+  BB.timer.setLabel(`Part ${part}` + (total ? ` · Q${q} of ${total}` : ''));
+  await say(text); beep(); await sleep(.2);
+  const r = await record(maxSec, minSec);
+  keep(Object.assign({ part, q, question: text }, r));
+}
+function setStep(i) { [0, 1, 2].forEach(k => { $('st' + k).className = k === i ? 'on' : k < i ? 'done' : ''; }); BB.showPart(i); }
+
+/* ---------- the interview ---------- */
+async function talk(t) { $('qLab').textContent = 'Examiner'; $('qCount').textContent = ''; $('qText').textContent = t; $('qText').classList.toggle('blur', !$('showText').checked); await say(t); }
+async function run() {
+  document.body.classList.add('spk-mode');
+  const name = BB.state.cand.name.split(' ')[0];
+  if (uploadMode) await startRecorderStep();
+  // PART 1
+  setStep(0);
+  await talk(`Good ${new Date().getHours() < 12 ? 'morning' : 'afternoon'}. My name is Ava, and I will be your examiner today. This test is being recorded for your faculty.`);
+  await ask(1, 1, 'Can you tell me your full name, please?', 20, 2, 'Introduction', 0);
+  await ask(1, 2, 'And where are you from?', 25, 2, 'Introduction', 0);
+  await talk(`Thank you, ${name}. Now, in this first part, I would like to ask you some questions about yourself.`);
+  const p1 = SET.p1;
+  for (let i = 0; i < p1.length; i++) {
+    if (i === 2) await talk(`Now let's talk about ${SET.p1topic.toLowerCase()}.`);
+    await ask(1, i + 1, p1[i], 40, 4, i < 2 ? 'About you' : SET.p1topic, p1.length);
+  }
+  document.querySelector('[data-q="1"]').value = 'done';
+  // PART 2
+  setStep(1);
+  await talk('Thank you. Now, I am going to give you a topic, and I would like you to talk about it for one to two minutes. Before you talk, you will have one minute to think about what you are going to say. You can make some notes if you wish. Here is your topic.');
+  $('qLab').textContent = 'Part 2 · Candidate task card'; $('qCount').textContent = '';
+  $('qText').textContent = ''; $('qText').classList.remove('blur');
+  $('cueBox').innerHTML = `<div class="cue"><h4>${SET.cue.title}</h4>You should say:<ul>${SET.cue.points.map(p => `<li>${p}</li>`).join('')}</ul>${SET.cue.last}</div><textarea class="prepnotes" id="notes" placeholder="Preparation notes (only you can see these)…"></textarea>`;
+  await say(SET.cue.title);
+  $('exState').textContent = 'Preparation time'; $('recMax').textContent = 'preparation';
+  $('recBtns').innerHTML = '<button class="btn btn-ghost" id="prepSkip" disabled>I am ready to speak</button>';
+  await new Promise(res => {
+    const t0 = Date.now(); let fin = false;
+    const end = () => { if (fin) return; fin = true; clearInterval(iv); res(); };
+    $('prepSkip').onclick = end;
+    const iv = setInterval(() => {
+      const s = (Date.now() - t0) / 1000, left = Math.max(0, 60 - s);
+      $('recTime').textContent = fmt(left); $('recBar').style.width = (s / 60 * 100) + '%';
+      BB.timer.setLabel('Part 2 · preparation ' + fmt(left));
+      if (s > 20) $('prepSkip').disabled = false;
+      if (left <= 0) end();
+    }, 250);
+  });
+  $('recBtns').innerHTML = ''; $('recBar').style.width = '0';
+  BB.state.extra.part2Notes = ($('notes') || {}).value || ''; BB.save();
+  await talk('All right? Remember, you have one to two minutes for this, so do not worry if I stop you. I will tell you when the time is up. Can you start speaking now, please?');
+  beep();
+  BB.timer.setLabel('Part 2 · long turn');
+  $('exState').textContent = '';
+  keep(Object.assign({ part: 2, q: 1, question: SET.cue.title }, await record(120, 45)));
+  await talk('Thank you.');
+  $('cueBox').innerHTML = '';
+  await ask(2, 2, SET.follow, 25, 2, 'Follow-up', 0);
+  document.querySelector('[data-q="2"]').value = 'done';
+  // PART 3
+  setStep(2);
+  await talk(`We have been talking about ${SET.cue.title.replace(/^Describe /, '').replace(/\.$/, '')}. I would now like to discuss with you some more general questions related to ${SET.p3topic}.`);
+  for (let i = 0; i < SET.p3.length; i++) await ask(3, i + 1, SET.p3[i], 75, 8, 'Discussion', SET.p3.length);
+  document.querySelector('[data-q="3"]').value = 'done';
+  await talk('Thank you. That is the end of the speaking test.');
+  [0, 1, 2].forEach(k => $('st' + k).className = 'done');
+  $('qLab').textContent = 'Finished'; $('qCount').textContent = ''; $('qText').textContent = 'Saving your recordings…';
+  BB.timer.setLabel('Saving recordings');
+  if (uploadMode) await uploadFull();
+  await Promise.all(clips.map(c => c.promise).filter(Boolean));
+  // second chance for any answer whose upload failed (for example a brief network drop)
+  const retry = clips.filter(c => c.status === 'failed' && c.blob);
+  if (retry.length) { BB.timer.setLabel('Retrying ' + retry.length + ' upload(s)'); await Promise.all(retry.map(upload)); }
+  BB.finish('submitted');
+}
+
+/* ---------- start ---------- */
+SET = SETS[Math.floor(Math.random() * SETS.length)];
+BB.init({
+  SCRIPT_URL: CONFIG.SCRIPT_URL, HOME_URL: CONFIG.HOME_URL,
+  module: 'speaking', moduleName: 'Speaking', idPrefix: 'SPK', icon: 'microphone', variant: 'Academic & General Training',
+  blurb: 'A recorded speaking interview in three parts. The examiner asks each question aloud and you answer into your microphone. Your answers are saved for your faculty to mark.',
+  glance: [['3', 'Parts'], ['11–14 min', 'Time'], ['1 min', 'Part 2 prep'], ['Recorded', 'For marking']],
+  features: [['user', 'The examiner reads each question aloud, as in a face-to-face test.'], ['microphone', 'Each answer is recorded and timed automatically.'], ['headphones', 'You allow the microphone once at the start. Chrome or Edge with headphones works best.'], ['folder', 'Your recordings are saved securely for your faculty to mark.']],
+  parts: [
+    { label: 'Part 1', from: 1, to: 1, header: '<b>Part 1 — Introduction and interview</b>The examiner asks general questions about yourself and familiar topics. (4–5 minutes)' },
+    { label: 'Part 2', from: 2, to: 2, header: '<b>Part 2 — Long turn</b>You have one minute to prepare, then speak for one to two minutes on the topic. (3–4 minutes)' },
+    { label: 'Part 3', from: 3, to: 3, header: '<b>Part 3 — Discussion</b>The examiner asks further questions connected to the topic in Part 2. (4–5 minutes)' }
+  ],
+  instructionsHTML: `<h1>IELTS Speaking</h1><div class="meta">Time: 11–14 minutes</div>
+    <h3>How this test works</h3><ul><li>Ava, your examiner, will ask you questions aloud. After each question you will hear a short <b>beep</b> — then start speaking.</li><li>Your answer is recorded automatically. Click <b>Finish answer</b> when you have finished, or wait for the time limit.</li><li>In Part 2 you will get a task card and <b>one minute</b> to prepare. Then speak for up to <b>two minutes</b>.</li><li>Speak clearly and naturally, as you would to a real examiner. Do not read from notes.</li><li>Sit in a quiet room and use headphones with a microphone if you can.</li></ul>
+    <div class="miccheck"><b><i class="ti ti-microphone"></i> Microphone check</b><button class="mbtn" id="micBtn">Test microphone</button><div class="meter"><i id="micLvl"></i></div><span id="micMsg" style="font-size:13px;color:#555">Say a few words after clicking.</span></div>
+    <div id="micFallback" class="hidden" style="margin-top:12px;background:#fff7e6;border:1px solid #f5d38a;padding:12px 14px;border-radius:6px;font-size:13.5px;line-height:1.55"></div>`,
+  onInstr(bar) {
+    const start = document.getElementById('bStart'); start.disabled = true; start.style.opacity = .5;
+    pickVoice();
+    const fb = $('micFallback');
+    const showProblem = h => {
+      fb.classList.remove('hidden');
+      fb.innerHTML = (h.tab && CONFIG.STANDALONE_URL && EMBEDDED ? openTabHTML(h.html + (h.policy ? '' : '<br>Or, the quickest fix:')) : h.html) +
+        `<p style="margin-top:10px;color:#64748b">Still not working? <a href="#" id="useRec">Use a voice recorder app instead</a>.</p>`;
+      $('useRec').onclick = ev => { ev.preventDefault(); recorderMode(); };
+    };
+    // Known in advance that the page cannot use the microphone: say so straight away
+    if (MIC_POLICY_BLOCKED) { $('micMsg').innerHTML = '<b style="color:#c8283c">Microphone blocked on this page.</b>'; showProblem(micHelp({ name: 'NotAllowedError' })); }
+    $('micBtn').onclick = async () => {
+      $('micMsg').textContent = 'Waiting for permission… click Allow if your browser asks.';
+      const t = Date.now();
+      try {
+        await getMic(); micAsked = true; if (ac.state === 'suspended') await ac.resume();
+        fb.classList.add('hidden');
+        $('micMsg').textContent = 'Listening… speak now.'; let peak = 0; const t0 = Date.now();
+        const iv = setInterval(() => { const l = level(); peak = Math.max(peak, l); $('micLvl').style.width = Math.min(100, l * 260) + '%';
+          if (Date.now() - t0 > 4000) { clearInterval(iv); $('micLvl').style.width = '0';
+            if (peak > .04) { $('micMsg').innerHTML = '<b style="color:#15803d">✓ Microphone working.</b> You are ready to start.'; start.disabled = false; start.style.opacity = 1; }
+            else $('micMsg').innerHTML = '<b style="color:#b45309">We could not hear you.</b> Check that the right microphone is selected and not muted, then try again.'; } }, 80);
+      } catch (e) {
+        stream = null;
+        if (Date.now() - t > 1200) micAsked = true;   // a real prompt was shown and answered; an instant refusal means the page itself is blocked
+        const h = micHelp(e);
+        $('micMsg').innerHTML = `<b style="color:#c8283c">${h.msg}</b>`;
+        showProblem(h);
+      }
+    };
+    // Last resort when the browser will not give the page a microphone.
+    function recorderMode() {
+      uploadMode = true; start.disabled = false; start.style.opacity = 1;
+      document.querySelector('.miccheck').classList.add('hidden');
+      fb.classList.remove('hidden');
+      fb.innerHTML = `<b style="font-size:15px">How you will record your answers</b><br>
+        This page records your voice using a <b>voice recorder app</b> on your laptop or phone. You will record the whole test as <b>one file</b> and upload it at the end. Get your recorder ready now:${DEVICE_HELP}
+        <p style="margin-top:6px">When the test starts, you will be asked to press <b>Record</b>. Then answer every question as normal.${CONFIG.STANDALONE_URL && EMBEDDED ? ` Prefer recording in the browser? <a href="${standaloneLink()}" target="_blank" rel="noopener"><b>Open the test in its own tab</b></a>.` : ''}</p>`;
+    }
+  },
+  async onStart(resume) {
+    BB.timer.setLabel('Starting…');
+    if (!uploadMode) { try { await getMic(); } catch (e) { stream = null; uploadMode = true; } }
+    if (ac && ac.state === 'suspended') try { await ac.resume(); } catch (e) { }
+    await pickVoice(); drawWave(false);
+    BB.state.extra.set = SET.id; BB.save();
+    if (resume) await BB.modal('Restarting the interview', '<p>The speaking test cannot continue half-way through, so Ava will start again from Part 1.</p>', [['Start', 'pri', true]]);
+    run();
+  },
+  onBeforeFinish() { if (stream) stream.getTracks().forEach(t => t.stop()); if (window.speechSynthesis) speechSynthesis.cancel(); },
+  extraPayload() {
+    return { set: SET.id, uploadMode, part2Notes: BB.state.extra.part2Notes || '',
+      clips: clips.map(c => ({ part: c.part, q: c.q, question: c.question, dur: Math.round(c.dur), transcript: c.transcript, url: c.url || '', id: c.id || '', status: c.status })),
+      speakingSec: Math.round(clips.filter(c => c.part > 0).reduce((a, c) => a + (c.dur || 0), 0)) };
+  },
+  buildReport(res) {
+    const esc = BB.esc, S = BB.state, m = res.models || {}, answers = clips.filter(c => c.part > 0), full = clips.find(c => c.part === 0);
+    const failed = clips.filter(c => c.status === 'failed');
+    const msg = uploadMode
+      ? (full && full.status === 'ok' ? '<p>Your recording has been saved for your faculty to mark.</p>' : `<p style="color:#b45309"><b>Your recording was not uploaded.</b> Please send the file from your voice recorder to your faculty, with your reference number <b>${esc(S.attemptId)}</b>.</p>`)
+      : failed.length ? `<p style="color:#b45309"><b>${failed.length} recording(s) could not be uploaded.</b> Download them under "Listen to your answers" and send them to your faculty.</p>` : '<p>All your recordings have been saved.</p>';
+    const rows = answers.map(c => [`Part ${c.part}`, { html: `<b>${esc(c.question)}</b>${c.transcript ? `<span class="alt">${esc(c.transcript)}</span>` : ''}`, pdf: c.question + (c.transcript ? '\n' + c.transcript : '') }, fmt(c.dur || 0)]);
+    const players = !uploadMode && clips.some(c => c.blob) ? `<div class="cliplist" style="max-height:none">${clips.filter(c => c.blob).map(c => `<div><b>Part ${c.part} · ${esc(c.question)}</b><audio controls preload="none" src="${URL.createObjectURL(c.blob)}"></audio>${c.status === 'failed' ? `<a download="${esc(S.cand.name)}_P${c.part}_Q${c.q}.${/mp4/.test(c.mime) ? 'm4a' : 'webm'}" href="${URL.createObjectURL(c.blob)}">Download this answer</a>` : ''}</div>`).join('')}</div>` : '';
+    return {
+      title: 'Speaking test complete', heading: `Speaking - set ${SET.id}, your answers and model answers`,
+      stats: [[String(answers.length), 'Questions answered'], [fmt(uploadMode ? (full && full.dur) || 0 : answers.reduce((a, c) => a + (c.dur || 0), 0)), uploadMode ? 'Test length' : 'Speaking time'], ['Set ' + SET.id, 'Question set']],
+      message: msg + '<p style="font-size:13px">Compare your answers with the model answers below. Your Speaking band is added by your faculty after they listen to your recordings.</p>',
+      pdfNote: 'Speaking band: added by your faculty after listening to your recordings (Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, Pronunciation).',
+      sections: [
+        { title: 'Your answers', table: { head: ['Part', 'Question', 'Length'], rows, widths: { 0: { cellWidth: 48 }, 2: { cellWidth: 48 } }, cols: ['70px', '', '70px'] } },
+        players && { title: 'Listen to your answers', html: players, screenOnly: true, collapsed: true },
+        m.part2 && { title: 'Model answer - Part 2', sub: SET.cue.title, text: m.part2 },
+        ...((m.p3 || []).map(q => ({ title: 'Sample answer - Part 3', sub: q[0], text: q[1] }))),
+        { title: 'Check your own speaking', ui: true, text: 'Did you…\n• answer every question fully, with a reason or example (not just one sentence)?\n• keep talking for close to two minutes in Part 2, covering every point on the card?\n• use linking words (for example, however, on the other hand, the main reason is…)?\n• use a range of vocabulary and tenses, and correct yourself when needed?\n• speak at a natural speed, clearly enough for a listener to follow?' }
+      ].filter(Boolean),
+      discl: 'Model answers are examples only. This is a practice test, not an official IELTS result.'
+    };
+  }
+});
+</script>
+</body>
+</html>
