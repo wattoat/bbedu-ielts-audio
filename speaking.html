@@ -216,8 +216,8 @@ mark.hl.noted{border-bottom:2px dotted #b45309;cursor:help}
 .legend i{display:inline-block;width:16px;height:14px;border:1.5px solid #999;border-radius:2px}
 
 /* done / result */
-.done{display:block;background:#f3f5f8;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#1e293b;padding:24px 16px 8px}
-.done-card{max-width:640px;margin:0 auto 16px;background:#fff;color:#0f172a;border-radius:6px;padding:32px;text-align:center;border:1px solid #dde3ea;border-top:3px solid var(--navy);box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.done{display:flex;flex-direction:column;background:#f3f5f8;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#1e293b;padding:24px 16px 8px}
+.done-card{width:100%;max-width:640px;margin:auto auto 16px;flex-shrink:0;background:#fff;color:#0f172a;border-radius:6px;padding:32px;text-align:center;border:1px solid #dde3ea;border-top:3px solid var(--navy);box-shadow:0 1px 3px rgba(15,23,42,.06)}
 .done-card h2{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-weight:800;color:var(--navy);font-size:22px;line-height:1.3;margin:10px 0 6px;overflow-wrap:anywhere}
 .done-card p{color:#475569;line-height:1.6;font-size:14px}
 .bandring{width:150px;height:150px;margin:20px auto 8px;position:relative}
@@ -232,6 +232,7 @@ mark.hl.noted{border-bottom:2px dotted #b45309;cursor:help}
 @keyframes sp{to{transform:rotate(360deg)}}
 
 /* result report (answer key, model answers, PDF) */
+.done-card:last-child{margin-bottom:auto}
 .done-card.rep{max-width:860px}
 .repacts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .repnote{font-size:12.5px;color:#64748b;margin-top:8px}
@@ -253,7 +254,20 @@ mark.hl.noted{border-bottom:2px dotted #b45309;cursor:help}
 .reptxt.ui{font:13.5px/1.6 'Plus Jakarta Sans',Arial,sans-serif}
 .repsec details summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}
 @media (max-width:600px){.done{padding:12px 8px}.done-card{padding:22px 14px}.reptbl{font-size:12.5px}.reptbl th,.reptbl td{padding:6px}}
-.discl{font-size:11px;color:#64748b;text-align:center;padding:10px 20px 24px;line-height:1.5}
+.discl{font-size:11px;color:#64748b;text-align:center;padding:10px 20px 24px;line-height:1.5;margin-bottom:auto;flex-shrink:0}
+/* submitting / preparing result */
+.prep h2{margin-top:14px}
+.prep .lead{font-size:15px;color:#1e293b}
+.psteps{list-style:none;text-align:left;max-width:360px;margin:20px auto 6px;padding:0}
+.psteps li{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:14px;color:#94a3b8;font-weight:600;transition:color .3s}
+.psteps li .ic{width:26px;height:26px;border-radius:50%;border:2px solid #e2e8f0;display:grid;place-items:center;flex-shrink:0;font-size:14px;color:#fff;transition:all .3s}
+.psteps li.on{color:var(--navy)}
+.psteps li.on .ic{border-color:#e2e8f0;border-top-color:var(--gold);animation:sp 1s linear infinite}
+.psteps li.ok{color:#15803d}
+.psteps li.ok .ic{background:#15803d;border-color:#15803d;animation:none}
+.pbar{height:6px;background:#eef2f7;border-radius:3px;overflow:hidden;max-width:360px;margin:12px auto 0}
+.pbar i{display:block;height:100%;width:4%;background:linear-gradient(90deg,var(--gold),#b8901f);border-radius:3px;transition:width .8s ease}
+.pwait{background:#fffbeb;border:1px solid #fde68a;border-radius:4px;padding:10px 14px;font-size:13px;color:#78350f;margin-top:18px;line-height:1.5}
 
 /* contrast themes */
 body.c-wb{--paper:#000;--ink:#fff;--chrome:#000;--phead:#1a1a1a;--phead-line:#444}
@@ -747,7 +761,7 @@ const BB = (() => {
     if (S.stage === 'done' || S.stage === 'sending') return;
     timer.stop(); S.stage = 'sending'; save();
     if (C.onBeforeFinish) C.onBeforeFinish();
-    $('#scrDone').innerHTML = `<div class="done-card"><img src="${LOGO}" style="height:54px" alt=""><h2>${reason === 'time' ? 'Time is up' : 'Submitting your test…'}</h2><p>Please wait while your answers are securely recorded. Do not close this page.</p><div class="spin"></div></div>`;
+    const prep = prepScreen(reason);
     show('scrDone');
     const payload = Object.assign({
       action: 'submit', module: C.module, attemptId: S.attemptId, candidate: S.cand, reason,
@@ -756,9 +770,35 @@ const BB = (() => {
     }, C.extraPayload ? C.extraPayload() : {});
     S.lastPayload = payload; save();
     const res = await post(payload, 3);
+    await prep.finish(res && (res.ok || res.offline));
     if (res && res.ok) { S.stage = 'done'; S.result = res; save(); clearSaved(); renderDone(res); }
     else if (res && res.offline) { S.stage = 'done'; save(); clearSaved(); renderDone({ ok: true, offline: true }); }
     else renderFail(res);
+  }
+  /* "please wait" screen while the answers are sent, marked and the report is built */
+  function prepScreen(reason) {
+    // (written without "key: 'text'" pairs because build.py rewrites those with page links)
+    const md = C.module, step2 = md === 'writing' ? 'Counting words and attaching model answers' : md === 'speaking' ? 'Saving your recordings and attaching sample answers' : 'Marking your answers against the answer key';
+    const steps = ['Saving your answers securely', step2, 'Preparing your detailed result and analysis'];
+    $('#scrDone').innerHTML = `<div class="done-card prep"><img src="${LOGO}" style="height:54px" alt="Back Benchers">
+      <h2>${reason === 'time' ? 'Time is up. Submitting your test…' : 'Submitting your test…'}</h2>
+      <p class="lead">Please wait patiently. Your result is being prepared.</p>
+      <ul class="psteps">${steps.map((t, i) => `<li id="bbPs${i}"><span class="ic"></span>${t}</li>`).join('')}</ul>
+      <div class="pbar"><i id="bbPb"></i></div>
+      <div class="pwait"><b>Do not close, refresh or go back.</b> This usually takes 10 to 40 seconds. Your band, the full answer key and a downloadable PDF report will appear on this screen.</div></div>`;
+    let cur = -1, pct = 4, done = false;
+    const go = i => { for (let k = 0; k < steps.length; k++) { const li = $('#bbPs' + k); if (!li) return; li.className = k < i ? 'ok' : k === i ? 'on' : ''; li.querySelector('.ic').innerHTML = k < i ? '<i class="ti ti-check"></i>' : ''; } cur = i; };
+    go(0);
+    const t1 = setTimeout(() => !done && go(1), 2500), t2 = setTimeout(() => !done && go(2), 7000);
+    const iv = setInterval(() => { pct += (92 - pct) * 0.06; const b = $('#bbPb'); if (b) b.style.width = pct.toFixed(1) + '%'; }, 500);
+    return {
+      finish: ok => new Promise(r => {
+        done = true; clearTimeout(t1); clearTimeout(t2); clearInterval(iv);
+        if (!ok) return r();
+        go(steps.length); const b = $('#bbPb'); if (b) b.style.width = '100%';
+        setTimeout(r, 700);
+      })
+    };
   }
   function renderFail(res) {
     $('#scrDone').innerHTML = `<div class="done-card"><img src="${LOGO}" style="height:54px" alt=""><h2>We could not reach the results server</h2><p>Your answers are saved on this device. Check your internet connection and click <b>Try again</b>. If it still fails, download your answers and send the file to your faculty.</p>
@@ -820,11 +860,16 @@ const BB = (() => {
     const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'pt', format: 'a4' });
     const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 40, NAVY = [10, 25, 47], GOLD = [212, 175, 55];
     const logo = await imgData(LOGO);
-    doc.setFillColor(...NAVY); doc.rect(0, 0, W, 72, 'F'); doc.setFillColor(...GOLD); doc.rect(0, 72, W, 3, 'F');
-    if (logo) { doc.setFillColor(255, 255, 255); doc.roundedRect(M, 12, 48, 48, 4, 4, 'F'); try { doc.addImage(logo, 'PNG', M + 3, 15, 42, 42); } catch (e) { } }
-    doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.text('Back Benchers - IELTS Mock Test Report', M + 62, 35);
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.setTextColor(...GOLD); doc.text(pdfText(rep.heading || rep.title), M + 62, 54);
-    let y = 100;
+    const GOLDD = [184, 144, 31];
+    // header: white band so the full-colour landscape logo keeps its shape, then navy + gold rules
+    let lw = 0;
+    if (logo) { try { const p = doc.getImageProperties(logo), lh = 54; lw = Math.min(140, lh * p.width / p.height); doc.addImage(logo, 'PNG', M - 4, 14, lw, lw * p.height / p.width); } catch (e) { lw = 0; } }
+    if (!lw) { doc.setFont('times', 'bold'); doc.setFontSize(22); doc.setTextColor(...NAVY); doc.text('Back Benchers', M, 46); }
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(...GOLDD); doc.text('IELTS MOCK TEST REPORT', W - M, 30, { align: 'right', charSpace: 1 });
+    doc.setFontSize(15); doc.setTextColor(...NAVY); doc.text(pdfText(rep.heading || rep.title), W - M, 49, { align: 'right' });
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(100, 116, 139); doc.text('bbedu.in', W - M, 63, { align: 'right' });
+    doc.setFillColor(...NAVY); doc.rect(0, 78, W, 4, 'F'); doc.setFillColor(...GOLD); doc.rect(0, 82, W, 2, 'F');
+    let y = 108;
     const cand = [['Student', S.cand.name], ['Email', S.cand.email], ['Batch', S.cand.batch || '-'], ['Reference', S.attemptId], ['Date', new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })]];
     doc.setFontSize(10);
     cand.forEach(([k, v], i) => { const x = M + (i % 2) * (W - 2 * M) / 2, yy = y + Math.floor(i / 2) * 15; doc.setFont('helvetica', 'bold'); doc.setTextColor(100, 116, 139); doc.text(k + ':', x, yy); doc.setFont('helvetica', 'normal'); doc.setTextColor(15, 23, 42); doc.text(pdfText(v), x + 62, yy); });
@@ -853,7 +898,7 @@ const BB = (() => {
       heading(x.title, x.sub);
       if (x.table) {
         const plain = c => pdfText(c && c.pdf != null ? c.pdf : c && c.html != null ? String(c.html).replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '') : c);
-        doc.autoTable({ startY: y, head: [x.table.head.map(pdfText)], body: x.table.rows.map(r => r.map(plain)), theme: 'grid', margin: { left: M, right: M },
+        doc.autoTable({ startY: y, head: [x.table.head.map(pdfText)], body: x.table.rows.map(r => r.map(plain)), theme: 'grid', margin: { left: M, right: M, top: 40, bottom: 48 },
           styles: { font: 'helvetica', fontSize: 9, cellPadding: 4, textColor: [30, 41, 59], lineColor: [226, 232, 240], lineWidth: .5, overflow: 'linebreak' },
           headStyles: { fillColor: NAVY, textColor: 255, fontStyle: 'bold' }, columnStyles: x.table.widths || {},
           didParseCell: d => { if (d.section !== 'body' || !x.table.ok) return; const ok = x.table.ok[d.row.index]; if (ok == null) return; d.cell.styles.fillColor = ok ? [240, 253, 244] : [254, 242, 242]; if (d.column.index === x.table.head.length - 1) { d.cell.styles.fontStyle = 'bold'; d.cell.styles.textColor = ok ? [21, 128, 61] : [185, 28, 28]; } } });
@@ -867,7 +912,10 @@ const BB = (() => {
     });
     const n = doc.internal.getNumberOfPages();
     for (let i = 1; i <= n; i++) {
-      doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(148, 163, 184);
+      doc.setPage(i);
+      if (i > 1) { doc.setFillColor(...NAVY); doc.rect(0, 0, W, 22, 'F'); doc.setFillColor(...GOLD); doc.rect(0, 22, W, 1.5, 'F'); doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(255, 255, 255); doc.text('BACK BENCHERS', M, 14.5, { charSpace: 1 }); doc.setFont('helvetica', 'normal'); doc.setTextColor(...GOLD); doc.text(pdfText('IELTS Mock Test Report - ' + (rep.heading || rep.title)), W - M, 14.5, { align: 'right' }); }
+      doc.setDrawColor(...GOLD); doc.setLineWidth(.8); doc.line(M, H - 36, W - M, H - 36);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(148, 163, 184);
       doc.text(pdfText(`${S.cand.name} - ${S.attemptId}`), M, H - 24); doc.text(`Page ${i} of ${n}`, W - M, H - 24, { align: 'right' });
       doc.text('Back Benchers IELTS Simulator - practice result, not an official IELTS score.', W / 2, H - 12, { align: 'center' });
     }
